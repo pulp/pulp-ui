@@ -4,8 +4,9 @@ on:
   # FIXME: manual run
   workflow_dispatch:
   # run daily, 3:00 UTC
-  schedule:
-    - cron: '56 2 * * *'
+  # NOTE: Disabled releasing until new release workflow is merged in.
+  # schedule:
+  #   - cron: '56 2 * * *'
 
 jobs:
   pr-checks:
