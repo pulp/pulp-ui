@@ -5,6 +5,7 @@ ls:
   .jsx: kebab-case
   .ts: kebab-case
   .tsx: kebab-case
+  .mts: kebab-case
 
 ignore:
   - '.git'

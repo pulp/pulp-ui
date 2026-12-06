@@ -13,38 +13,28 @@ jobs:
   upload-sarif:
     runs-on: ubuntu-latest
     steps:
-      - name: Download CodeQL SARIF
-        uses: actions/download-artifact@v8.0.2
+      - name: Upload code scanning results
+        uses: $/.github/actions/upload-code-scanning
+
+      - name: Install node 24
+        uses: actions/setup-node@v7.1.0
         with:
-          name: codeql-results
-          path: ./sarif-input
+          node-version: '24'
+
+      - name: Find the pull request for this run
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: node .github/scripts/find-pull-request.mts >> "$GITHUB_OUTPUT"
+
+      - name: Upload code scanning results
+        if: steps.pr.outputs.number
+        uses: $/.github/actions/upload-code-scanning
+        with:
           run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ github.token }}
-
-      - name: Download zizmor SARIF
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: zizmor-results
-          path: ./sarif-input
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ github.token }}
-
-      - name: Download osv SARIF
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: osv-results
-          path: ./sarif-input
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ github.token }}
-
-      - name: Validate downloaded SARIF files
-        run: |
-          for f in ./sarif-input/*.sarif; do
-            echo "Validating $f"
-            jq -e '.version and .runs' "$f" > /dev/null || { echo "::error::$f is not valid SARIF"; exit 1; }
-          done
-
-      - name: Upload all SARIF results
-        uses: github/codeql-action/upload-sarif@v4.39.3
-        with:
-          sarif_file: ./sarif-input
+          ref: refs/pull/${{ steps.pr.outputs.number }}/head
+          sha: ${{ github.event.workflow_run.head_sha }}
