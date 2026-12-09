@@ -1,3 +1,14 @@
+## 0.1.30 (2026-12-09) {: #0.1.30 }
+
+### What's Changed
+* build(deps): bump react-router from 7.18.2 to 7.18.5 by @dependabot[bot] in https://github.com/pulp/pulp-ui/pull/412
+* build(deps): bump http-proxy-middleware from 4.2.0 to 4.2.2 by @dependabot[bot] in https://github.com/pulp/pulp-ui/pull/413
+
+
+**Full Changelog**: https://github.com/pulp/pulp-ui/compare/v0.1.29...v0.1.30
+
+---
+
 ## 0.1.29 (2026-11-24) {: #0.1.29 }
 
 ### What's Changed
