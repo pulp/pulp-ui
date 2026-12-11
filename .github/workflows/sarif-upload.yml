@@ -4,17 +4,27 @@ on:
     workflows: ['Pull Request']
     types: [completed]
 
+concurrency:
+  group: sarif-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
-  actions: read
-  security-events: write
 
 jobs:
   upload-sarif:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      security-events: write
     steps:
-      - name: Upload code scanning results
-        uses: $/.github/actions/upload-code-scanning
+      - name: Checkout pulp-ui (${{ github.ref }})
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install node 24
         uses: actions/setup-node@v7.1.0

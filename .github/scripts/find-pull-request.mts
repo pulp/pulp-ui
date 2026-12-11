@@ -96,7 +96,9 @@ function main(env: NodeJS.ProcessEnv, gh: Github): Result {
   );
 
   if (number === null) {
-    return skip(`No open pull request has head ${SHA} either closed or pushed since`);
+    return skip(
+      `No open pull request has head ${SHA} either closed or pushed since`,
+    );
   }
 
   return { output: `number=${number}\n`, notice: null };

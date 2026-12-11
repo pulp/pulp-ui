@@ -12,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout pulp-ui (${{ github.ref }})
         uses: actions/checkout@v7.0.1

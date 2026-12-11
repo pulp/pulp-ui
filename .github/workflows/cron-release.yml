@@ -4,9 +4,12 @@ on:
   # FIXME: manual run
   workflow_dispatch:
   # run daily, 3:00 UTC
-  # NOTE: Disabled releasing until new release workflow is merged in.
+  # NOTE: Disabled releasing until new release workflow is merged in. Release freeze is planned over December period.
   # schedule:
   #   - cron: '56 2 * * *'
+
+permissions:
+  contents: read
 
 jobs:
   pr-checks:
