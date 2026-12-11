@@ -1,0 +1,64 @@
+name: Pulp backend
+description: Starts a pinned Pulp container on localhost:8080 and waits for the API
+
+inputs:
+  image:
+    required: false
+    default: docker.io/pulp/pulp:3.127.0@sha256:9e5b44bcba2d3603a74fb6f080e8c7a4941984f75cd21e1a585670c5ef773fba
+  admin-password:
+    required: false
+    default: admin
+  pulp-cli-version:
+    required: false
+    default: '0.41.2'
+
+runs:
+  using: composite
+  steps:
+    - name: Backend setup
+      shell: bash
+      run: |
+        dir="$RUNNER_TEMP"/pulp
+        mkdir -p "$dir"/{settings/certs,pulp_storage,pgsql,containers}
+        {
+          echo "CONTENT_ORIGIN='http://$(hostname):8080'"
+          echo "ANSIBLE_API_HOSTNAME='http://$(hostname):8080'"
+          echo "ANSIBLE_CONTENT_HOSTNAME='http://$(hostname):8080/pulp/content'"
+          echo "SECRET_KEY=\"$(python3 -c 'import secrets; print(secrets.token_urlsafe(50))')\""
+        } >> "$dir/settings/settings.py"
+
+    - name: Backend run
+      shell: bash
+      env:
+        PULP_IMAGE: ${{ inputs.image }}
+      run: |
+        dir="$RUNNER_TEMP/pulp"
+        podman run --publish 8080:80 --name pulp --replace --detach \
+          --volume "$dir/settings":/etc/pulp \
+          --volume "$dir/pulp_storage":/var/lib/pulp \
+          --volume "$dir/pgsql":/var/lib/pgsql \
+          --volume "$dir/containers":/var/lib/containers \
+          "$PULP_IMAGE"
+
+    - name: API Liveness check
+      shell: bash
+      run: curl -s -f --retry 30 --retry-all-errors --retry-delay 2 http://localhost:8080/pulp/api/v3/status/ | jq
+
+    - name: Set Admin password
+      shell: bash
+      env:
+        ADMIN_PASSWORD: ${{ inputs.admin-password }}
+      run: podman exec pulp pulpcore-manager reset-admin-password --password "$ADMIN_PASSWORD"
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@v10.3.3
+
+    - name: Configure pulp-cli ${{ inputs.pulp-cli-version }}
+      shell: bash
+      env:
+        PULP_CLI: pulp-cli==${{ inputs.pulp-cli-version }}
+        ADMIN_PASSWORD: ${{ inputs.admin-password }}
+      run: |
+        uvx --from "$PULP_CLI" pulp config create --username admin --base-url http://localhost:8080 --password "$ADMIN_PASSWORD"
+        curl -s -f --retry 8 --retry-all-errors --user "admin:$ADMIN_PASSWORD" http://localhost:8080/pulp/api/v3/repositories/python/python/ | jq
+        uvx --from "$PULP_CLI" pulp user list

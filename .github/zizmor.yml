@@ -8,7 +8,7 @@ rules:
       - sarif-upload.yml:3
   artipacked:
     ignore:
-      - cron-release.yml:16
+      - cron-release.yml:17
   adhoc-packages:
     ignore:
-      - cypress.yml:86
+      - _e2e.yml:43

@@ -32,6 +32,12 @@ jobs:
 
   build:
     uses: $/.github/workflows/_build.yml
+    with:
+      upload-dist: true
+
+  e2e:
+    needs: build
+    uses: $/.github/workflows/_e2e.yml
 
   test:
     uses: $/.github/workflows/_test.yml

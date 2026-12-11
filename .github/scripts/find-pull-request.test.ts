@@ -86,7 +86,7 @@ describe('Unit: findPullRequest', { tags: ['unit'] }, () => {
     );
   });
 
-  it.each([['', 'abc', 'A'.repeat(40), `${fakeSha}\nnumber=1`]])(
+  it.each(['', 'abc', 'A'.repeat(40), `${fakeSha}\nnumber=1`])(
     'rejects a malformed SHA %j before calling Github',
     (malformedSha) => {
       const gh = fakeGh([]);

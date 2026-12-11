@@ -11,6 +11,9 @@ inputs:
   sha:
     required: false
     default: ''
+  category:
+    required: false
+    default: pulp-ui-ci
 
 runs:
   using: composite
@@ -55,3 +58,4 @@ runs:
         sarif_file: ./sarif-input
         ref: ${{ inputs.ref }}
         sha: ${{ inputs.sha }}
+        category: ${{ inputs.category }}
