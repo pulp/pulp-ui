@@ -42,7 +42,8 @@ runs:
 
     - name: API Liveness check
       shell: bash
-      run: curl -s -f --retry 30 --retry-all-errors --retry-delay 2 http://localhost:8080/pulp/api/v3/status/ | jq
+      # NOTE: A fresh Pulp instance takes a couple of minutes to complete migrations so we wait for the API to become ready
+      run: curl -s -f --retry 60 --retry-all-errors --retry-delay 5 --retry-max-time 300 http://localhost:8080/pulp/api/v3/status/ | jq
 
     - name: Set Admin password
       shell: bash

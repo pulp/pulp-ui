@@ -5,7 +5,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: 05:00
+      time: '05:00'
       timezone: Etc/UTC
     cooldown:
       default-days: 7
@@ -53,7 +53,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: 05:00
+      time: '05:00'
       timezone: Etc/UTC
     cooldown:
       default-days: 7
