@@ -86,8 +86,10 @@
   "overrides": {
     "systeminformation": "5.33.16",
     "body-parser": "2.4.0",
-    "minimatch": "11.0.3",
-    "webpack-dev-middleware": "8.3.0"
+    "webpack-dev-middleware": "8.3.0",
+    "fork-ts-checker-webpack-plugin": {
+      "minimatch": "11.0.12"
+    }
   },
   "scripts": {
     "prepare": "npm run build -w @pulp-ui/sdk",

@@ -1,4 +1,19 @@
 [[IgnoredVulns]]
-id = "CVE-2026-93753"
-ignoreUntil = 2027-01-30
-reason = "deepmerge: no fixed version available (https://github.com/TehShrike/deepmerge/issues/285)"
+id = "CVE-2026-141399"
+ignoreUntil = 2027-03-31
+reason = "css-what 6.2.2 via css-select@4: Fixed in version 8.1.0 but currently missing in css-select."
+
+[[IgnoredVulns]]
+id = "CVE-2026-141400"
+ignoreUntil = 2027-03-31
+reason = "css-what 6.2.2 via css-select@4: Fixed in version 8.1.0 but currently missing in css-select."
+
+[[IgnoredVulns]]
+id = "CVE-2026-141401"
+ignoreUntil = 2027-03-31
+reason = "css-what 6.2.2 via css-select@4: Fixed in version 8.1.0 but currently missing in css-select."
+
+[[IgnoredVulns]]
+id = "CVE-2026-144291"
+ignoreUntil = 2027-03-31
+reason = "glob 7.2.3 via rimraf v2/v3 and globby v6: Fixed in version 14 but is currently not accepted in these packages."
