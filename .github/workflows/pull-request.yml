@@ -32,12 +32,19 @@ jobs:
 
   build:
     uses: $/.github/workflows/_build.yml
+    with:
+      upload-dist: true
+
+  e2e:
+    needs: build
+    uses: $/.github/workflows/_e2e.yml
 
   test:
     uses: $/.github/workflows/_test.yml
 
   merge-commits:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout pulp-ui (${{ github.ref }})
         uses: actions/checkout@v7.0.1
