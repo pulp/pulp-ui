@@ -33,7 +33,7 @@ runs:
         PULP_IMAGE: ${{ inputs.image }}
       run: |
         dir="$RUNNER_TEMP/pulp"
-        podman run --publish 8080:80 --name pulp --replace --detach \
+        podman run --publish 127.0.0.1:8080:80 --name pulp --replace --detach \
           --volume "$dir/settings":/etc/pulp \
           --volume "$dir/pulp_storage":/var/lib/pulp \
           --volume "$dir/pgsql":/var/lib/pgsql \

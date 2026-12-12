@@ -4,7 +4,7 @@ description: Downloads the CodeQL, OSV, Zizmor Sarif results, validates them and
 inputs:
   run-id:
     required: false
-    default: ''
+    default: ${{ github.run_id }}
   ref:
     required: false
     default: ''
@@ -48,7 +48,7 @@ runs:
         for f in ./sarif-input/*.sarif; do
           echo "Validating $f"
           jq -e '.version and .runs' "$f" > /dev/null || { echo "::error::$f is not valid SARIF"; exit 1; }
-          jq -e '[.runs[].tool.driver.name] | all(. == "CodeQL" or . == "zizmor" or . == "osv-scanner")' "$f" > /dev/null \
+          jq -e '(.runs | length > 0) and [.runs[].tool.driver.name] | all(. == "CodeQL" or . == "zizmor" or . == "osv-scanner")' "$f" > /dev/null \
             || { echo "::error::$f has results from an unexpected tool"; exit 1; }
         done
 

@@ -5,14 +5,15 @@ on:
     types: [completed]
 
 concurrency:
-  group: sarif-${{ github.ref }}
-  cancel-in-progress: true
+  group: sarif-upload-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
   upload-sarif:
+    if: github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
