@@ -52,7 +52,7 @@ runs:
       run: podman exec pulp pulpcore-manager reset-admin-password --password "$ADMIN_PASSWORD"
 
     - name: Install uv
-      uses: astral-sh/setup-uv@v10.3.3
+      uses: astral-sh/setup-uv@v10.4.2
 
     - name: Configure pulp-cli ${{ inputs.pulp-cli-version }}
       shell: bash
