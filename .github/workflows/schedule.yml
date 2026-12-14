@@ -1,0 +1,58 @@
+name: Schedule
+on:
+  schedule:
+    # NOTE: Runs weekly on Monday at 0400 UTC.
+    - cron: '0 4 * * 1'
+
+concurrency:
+  group: schedule-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # NOTE: Only for delete-branch options
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Review repository
+        uses: actions/stale@v11.0.0
+        with:
+          days-before-issue-stale: 384
+          days-before-pr-stale: 192
+          days-before-close: 32
+          stale-issue-label: 'stale'
+          stale-pr-label: 'stale'
+          exempt-issue-labels: 'pinned'
+          exempt-pr-labels: 'pinned'
+          delete-branch: true
+
+  workflow-lint:
+    uses: $/.github/workflows/_workflow-lint.yml
+
+  security-scans:
+    uses: $/.github/workflows/_security-scans.yml
+
+  code-scanning-upload:
+    needs: [security-scans, workflow-lint]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - name: Checkout pulp-ui (${{ github.ref }})
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Upload code scanning results
+        uses: $/.github/actions/upload-code-scanning

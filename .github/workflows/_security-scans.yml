@@ -24,6 +24,7 @@ jobs:
 
   software-composition-analysis:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout pulp-ui (${{ github.ref }})
         uses: actions/checkout@v7.0.1
@@ -48,6 +49,7 @@ jobs:
 
   codeql:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout pulp-ui (${{ github.ref }})
         uses: actions/checkout@v7.0.1

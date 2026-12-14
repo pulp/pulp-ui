@@ -1,16 +1,15 @@
 version: 2
 updates:
-  - package-ecosystem: 'npm'
-    cooldown:
-      default-days: 7
+  - package-ecosystem: npm
     directory: '/'
     schedule:
-      interval: 'weekly'
+      interval: weekly
+      day: monday
+      time: '05:00'
+      timezone: Etc/UTC
+    cooldown:
+      default-days: 7
     groups:
-      babel:
-        patterns:
-          - '@babel/*'
-          - 'babel-loader'
       eslint:
         patterns:
           - 'eslint'
@@ -28,13 +27,37 @@ updates:
           - 'react'
           - 'react-dom'
     ignore:
+      # TODO(#338): Patternfly major version updates paused.
+      # REF: https://github.com/pulp/pulp-ui/issues/338
       - dependency-name: '@patternfly/*'
         update-types:
-          - 'version-update:semver-major'
+          - version-update:semver-major
+      # TODO(#339): React major version updates paused.
+      # REF: https://github.com/pulp/pulp-ui/issues/339
+      - dependency-name: 'react'
+        update-types:
+          - version-update:semver-major
+      - dependency-name: 'react-dom'
+        update-types:
+          - version-update:semver-major
+      # TODO(#421): Babel major version updates paused.
+      # REF: https://github.com/pulp/pulp-ui/issues/421
+      - dependency-name: '@babel/*'
+        update-types:
+          - version-update:semver-major
 
-  - package-ecosystem: 'github-actions'
+  - package-ecosystem: github-actions
+    directories:
+      - '/'
+      - '/.github/actions/*'
+    schedule:
+      interval: weekly
+      day: monday
+      time: '05:00'
+      timezone: Etc/UTC
     cooldown:
       default-days: 7
-    directory: '/'
-    schedule:
-      interval: 'weekly'
+    groups:
+      github-actions:
+        patterns:
+          - '*'

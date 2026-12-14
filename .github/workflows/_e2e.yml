@@ -1,0 +1,80 @@
+name: E2E
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  cypress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout pulp-ui (${{ github.ref }})
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download PulpUI build
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: dist
+          path: dist
+
+      - name: Record the App.*.js hash
+        run: echo "BUILD_HASH=$(ls dist/js/App*js | cut -d. -f2)" >> "$GITHUB_ENV"
+
+      - name: Start Pulp backend
+        uses: $/.github/actions/pulp-backend
+
+      - name: Cache Cypress binary
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ hashFiles('package-lock.json') }}
+
+      - name: npm Setup
+        uses: $/.github/actions/npm-setup
+
+      - name: Serve PulpUI
+        run: |
+          mkdir -p www/static/
+          mv dist www/static/pulp_ui
+          npx --yes local-web-server@5.4.2 \
+            --port 8002 \
+            --directory www \
+            --spa static/pulp_ui/index.html \
+            --rewrite '/api/(.*) -> http://localhost:8080/api/$1' \
+            --rewrite '/assets/(.*) -> http://localhost:8080/assets/$1' \
+            --rewrite '/auth/(.*) -> http://localhost:8080/auth/$1' \
+            --rewrite '/extensions/(.*) -> http://localhost:8080/extensions/$1' \
+            --rewrite '/pulp/(.*) -> http://localhost:8080/pulp/$1' \
+            --rewrite '/static/rest_framework/(.*) -> http://localhost:8080/static/rest_framework/$1' \
+            --rewrite '/v2/(.*) -> http://localhost:8080/v2/$1' \
+            --rewrite '/pulp-ui-config.json -> /static/pulp_ui/pulp-ui-config.json' &
+
+      - name: Ensure index.html uses the new js
+        run: |
+          echo "expecting /static/pulp_ui/js/App.$BUILD_HASH.js"
+          curl -s -f --retry 5 --retry-all-errors http://localhost:8002/static/pulp_ui/index.html \
+            | tee /dev/stderr | grep "/static/pulp_ui/js/App.$BUILD_HASH.js"
+
+      - name: Run Cypress
+        run: |
+          npm run cypress:chrome
+
+      - name: Upload screenshots and videos
+        uses: actions/upload-artifact@v7.0.2
+        if: failure()
+        with:
+          name: screenshots_and_videos
+          retention-days: 7
+          path: |
+            cypress/screenshots
+            cypress/videos
+
+      - name: Stop Pulp, show logs
+        if: always()
+        run: |
+          podman logs pulp || true
+          podman kill pulp || true

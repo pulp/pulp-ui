@@ -8,6 +8,7 @@ permissions:
 jobs:
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout pulp-ui (${{ github.ref }})
         uses: actions/checkout@v7.0.1
@@ -19,7 +20,7 @@ jobs:
         with:
           install-command: 'npm install'
 
-      - name: 'Fail if npm install changed package-lock.json'
+      - name: Fail if npm install changed package-lock.json
         run: git diff --exit-code package-lock.json
 
       - name: Install python 3.13

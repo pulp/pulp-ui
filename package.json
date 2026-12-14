@@ -86,8 +86,10 @@
   "overrides": {
     "systeminformation": "5.33.16",
     "body-parser": "2.4.0",
-    "minimatch": "11.0.3",
-    "webpack-dev-middleware": "8.3.0"
+    "webpack-dev-middleware": "8.3.0",
+    "fork-ts-checker-webpack-plugin": {
+      "minimatch": "11.0.12"
+    }
   },
   "scripts": {
     "prepare": "npm run build -w @pulp-ui/sdk",
@@ -115,6 +117,7 @@
     "lint:ts": "tsc -p ./tsconfig.json --excludeDirectories 'packages/*'",
     "lint:yaml": "yamllint .",
     "lint:yaml:setup": "pip install --upgrade --user --break-system-packages yamllint",
+    "lint:scripts": "tsc -p .github/scripts",
     "prettier": "prettier --write .",
     "prettier:check": "prettier -l .",
     "sort-exports": "perl -i -pe 's/^export/import/' src/**/index.ts ; npm run prettier ; perl -i -pe 's/^import/export/' src/**/index.ts",

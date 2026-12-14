@@ -1,6 +1,10 @@
 name: Build
 on:
   workflow_call:
+    inputs:
+      upload-dist:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -8,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout pulp-ui (${{ github.ref }})
         uses: actions/checkout@v7.0.1
@@ -17,5 +22,19 @@ jobs:
       - name: npm Setup
         uses: $/.github/actions/npm-setup
 
+      - name: Run translations extraction and compilation
+        run: |
+          # NOTE: Production will display unknown translations as untranslated raw message IDs so need to ensure they are up to date
+          npm run gettext:extract
+          npm run gettext:compile
+
       - name: Build UI
         run: npm run build
+
+      - name: Upload dist
+        if: inputs.upload-dist
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: dist
+          path: dist
+          retention-days: 1
