@@ -67,5 +67,5 @@ const credentialsCodec = z.codec(z.string(), credentialsSchema, {
   },
 });
 
-export { loginResponseCodec, credentialsCodec };
+export { loginResponseCodec, credentialsCodec, credentialsSchema };
 export type { Login, Credentials };

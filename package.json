@@ -6,6 +6,7 @@
   "private": true,
   "dependencies": {
     "@babel/runtime": "^7.28.4",
+    "@hookform/resolvers": "7.0.15",
     "@lingui/core": "^6.11.0",
     "@lingui/react": "^6.11.0",
     "@patternfly/patternfly": "^5.4.2",
@@ -23,8 +24,10 @@
     "luxon": "^3.7.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-hook-form": "7.93.0",
     "react-markdown": "^10.1.0",
-    "react-router": "^7.18.5"
+    "react-router": "^7.18.5",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@babel/core": "^7.29.6",
@@ -57,7 +60,7 @@
     "eslint-plugin-lingui": "^0.16.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-storybook": "11.0.3",
-    "fork-ts-checker-webpack-plugin": "^9.1.0",
+    "fork-ts-checker-webpack-plugin": "9.2.0",
     "globals": "^16.5.0",
     "happy-dom": "21.0.4",
     "html-webpack-plugin": "^5.6.5",
@@ -81,8 +84,7 @@
     "vitest": "5.1.2",
     "webpack": "5.110.3",
     "webpack-cli": "7.2.3",
-    "webpack-dev-server": "6.0.0",
-    "zod": "4.6.7"
+    "webpack-dev-server": "6.0.0"
   },
   "overrides": {
     "systeminformation": "5.33.16",
@@ -122,7 +124,7 @@
     "prettier": "prettier --write .",
     "prettier:check": "prettier -l .",
     "sort-exports": "perl -i -pe 's/^export/import/' src/**/index.ts ; npm run prettier ; perl -i -pe 's/^import/export/' src/**/index.ts",
-    "start": "NODE_ENV=development webpack serve --config config/start.config.js",
+    "start": "webpack serve --config config/start.config.js",
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build",
     "test": "vitest run",
