@@ -5,7 +5,7 @@
 # PulpUI
 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://raw.githubusercontent.com/pulp/pulp-ui/main/LICENSE)
-[![Node](https://img.shields.io/badge/node-%3E%3D22.32.2-brightgreen)](https://raw.githubusercontent.com/pulp/pulp-ui/main/package.json)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.0.0-brightgreen)](https://raw.githubusercontent.com/pulp/pulp-ui/main/package.json)
 
 PulpUI is a community driven single-page application that talks to a running [pulpcore](https://github.com/pulp/pulpcore) instance over its REST API, giving that content - across whichever plugins your Pulp deployment has installed - a shared, consistent web UI instead of requiring the CLI or raw API calls.
 
@@ -32,7 +32,7 @@ PulpUI is a community driven single-page application that talks to a running [pu
 - Container (execution environments, tags, manifests)
 
 ## Requirements
-- Node.js >= 22.32.2
+- Node.js >= 24.0.0
 - npm >= 10
 - Python 3 + pip
 
