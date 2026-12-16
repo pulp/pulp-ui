@@ -132,7 +132,7 @@
     "upgrade": "npx npm-check-updates -u -t minor"
   },
   "engines": {
-    "node": ">=22.32.2",
+    "node": ">=24.0.0",
     "npm": ">=10"
   },
   "allowScripts": {
