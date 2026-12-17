@@ -14,7 +14,7 @@ type Story = StoryObj<typeof LanguageSelector>;
 
 const Default: Story = {
   render: () => {
-    const [value, setValue] = useState<LanguageCode>('en');
+    const [value, setValue] = useState<LanguageCode>('en-US');
     return (
       <div>
         <h1>Light Mode</h1>

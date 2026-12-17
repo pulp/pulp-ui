@@ -73,6 +73,7 @@ import {
 import { Paths, formatPath } from 'src/paths';
 import { config } from 'src/ui-config';
 import { loginURL } from 'src/utilities';
+import { languageLoader } from './routes/next/lang-loader';
 import { LoginPage as NextLoginPage, loginPath } from './routes/next/login';
 import { useUserContext } from './user-context';
 
@@ -452,10 +453,15 @@ const dataRoutes = [
           { path: '*', element: <NotFound /> },
         ],
       },
-      // NOTE: /next routes bypass AuthHandler/appRoutes - no UserContext dependency.
       {
-        path: loginPath,
-        Component: NextLoginPage,
+        path: '/next/:lang',
+        loader: languageLoader,
+        children: [
+          {
+            path: loginPath,
+            Component: NextLoginPage,
+          },
+        ],
       },
     ],
   },

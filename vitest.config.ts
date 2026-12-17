@@ -1,6 +1,12 @@
+import { resolve } from 'node:path';
 import { configDefaults, defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      src: resolve(__dirname, 'src'),
+    },
+  },
   test: {
     environment: 'happy-dom',
     tags: [
@@ -22,7 +28,12 @@ export default defineConfig({
     ],
     coverage: {
       provider: 'v8',
-      exclude: ['**/*.zod.*', 'packages/sdk/src/core/**'],
+      exclude: [
+        '**/*.zod.*',
+        '**/*.css',
+        'packages/sdk/src/core/**',
+        'packages/sdk/dist/**',
+      ],
     },
     exclude: [...configDefaults.exclude],
   },

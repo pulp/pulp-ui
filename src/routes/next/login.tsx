@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { type FC, useState } from 'react';
+import type { FC } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { LanguageSelector } from '../../components/molecules/language-selector/language-selector';
 import { TextField } from '../../components/molecules/text-field/text-field';
@@ -11,13 +11,12 @@ import {
   credentialsSchema,
 } from '../../entities/core/login/model';
 import { StatusClient } from '../../entities/core/status/client';
-import type { LanguageCode } from '../../lib/l10n/languages';
+import { useLang } from '../../lib/l10n/use-lang';
 
-const loginPath = '/next/login';
+const loginPath = 'login';
 
 const LoginPage: FC = () => {
-  // TODO: Replace with a path based language parameter
-  const [lang, setLang] = useState<LanguageCode>('en');
+  const { lang, setLang } = useLang();
   const {
     control,
     handleSubmit,
