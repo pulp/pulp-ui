@@ -74,7 +74,7 @@ import { Paths, formatPath } from 'src/paths';
 import { config } from 'src/ui-config';
 import { loginURL } from 'src/utilities';
 import { languageLoader } from './routes/next/lang-loader';
-import { LoginPage as NextLoginPage, loginPath } from './routes/next/login';
+import { LoginPage as NextLoginPage, loginPath } from './routes/next/login/route';
 import { useUserContext } from './user-context';
 
 interface IRouteConfig {

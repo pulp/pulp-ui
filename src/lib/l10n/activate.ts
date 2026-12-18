@@ -6,7 +6,7 @@ const activate = async (
   pseudoLocale = false,
 ): Promise<void> => {
   const catalogLocale = catalogLocales[locale];
-  const { messages } = await import(`src/../locale/${catalogLocale}.js`);
+  const { messages } = await import(`src/../locale/next/${catalogLocale}.js`);
 
   if (pseudoLocale) {
     Object.keys(messages).forEach((key) => {
@@ -20,6 +20,7 @@ const activate = async (
 
   i18n.load(catalogLocale, messages);
   i18n.activate(catalogLocale);
+  document.documentElement.lang = locale;
 };
 
 export { activate };

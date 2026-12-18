@@ -24,9 +24,9 @@ const renderUseLang = (path: string) => {
 
 describe('Unit: useLang', { tags: ['unit'] }, () => {
   it('reads a valid lang segment from the URL', () => {
-    const { result } = renderUseLang('/next/ko-KR/login');
+    const { result } = renderUseLang('/next/es-ES/login');
 
-    expect(result.current.lang).toStrictEqual('ko-KR');
+    expect(result.current.lang).toStrictEqual('es-ES');
   });
 
   it('falls back to en-US for an unrecognised lang segment', () => {
@@ -38,9 +38,9 @@ describe('Unit: useLang', { tags: ['unit'] }, () => {
   it('swaps only the lang segment on setLang, keeping the rest of the path', () => {
     const { result } = renderUseLang('/next/en-US/login');
 
-    act(() => result.current.setLang('ko-KR'));
+    act(() => result.current.setLang('es-ES'));
 
-    expect(result.current.lang).toStrictEqual('ko-KR');
-    expect(result.current.location.pathname).toStrictEqual('/next/ko-KR/login');
+    expect(result.current.lang).toStrictEqual('es-ES');
+    expect(result.current.location.pathname).toStrictEqual('/next/es-ES/login');
   });
 });
