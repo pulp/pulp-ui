@@ -38,6 +38,10 @@
   background-color: var(--pf-v5-global--danger-color--100);
 }
 
+.pulp-status-indicator--neutral::before {
+  background-color: var(--pf-v5-global--disabled-color--200);
+}
+
 @media (max-width: 576px) {
   .pulp-status-indicator {
     padding: 8px 20px;

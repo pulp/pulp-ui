@@ -1,16 +1,16 @@
-// NOTE: keep in sync with `locales` in lingui.config.js
-const availableLanguages = ['en', 'es', 'fr', 'ko', 'nl', 'ja', 'zh'];
+// NOTE: keep in sync with `locales` in lingui.next.config.ts
+const availableLanguages = ['en-US', 'es-ES'];
 const languageNames = {
-  en: 'English',
-  es: 'Español',
-  fr: 'Français',
-  ko: '한국어',
-  nl: 'Nederlands',
-  ja: '日本語',
-  zh: '中文',
+  'en-US': 'English (US)',
+  'es-ES': 'Español',
 };
 
 type LanguageCode = keyof typeof languageNames;
 
-export { availableLanguages, languageNames };
+const catalogLocales = {
+  'en-US': 'en',
+  'es-ES': 'es',
+} satisfies Record<LanguageCode, string>;
+
+export { availableLanguages, languageNames, catalogLocales };
 export type { LanguageCode };

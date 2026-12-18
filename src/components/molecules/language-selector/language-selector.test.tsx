@@ -15,15 +15,15 @@ const openMenu = () => fireEvent.click(screen.getByRole('button'));
 
 describe('Component: LanguageSelector', { tags: ['component'] }, () => {
   it('shows the current language on the toggle', () => {
-    render(<LanguageSelector lang='en' onChange={vi.fn()} />);
+    render(<LanguageSelector lang='en-US' onChange={vi.fn()} />);
 
     const selector = screen.getByRole('button');
 
-    expect(selector.textContent).toContain(languageNames.en);
+    expect(selector.textContent).toContain(languageNames['en-US']);
   });
 
   it('keeps the menu closed until the toggle is clicked', () => {
-    render(<LanguageSelector lang='en' onChange={vi.fn()} />);
+    render(<LanguageSelector lang='en-US' onChange={vi.fn()} />);
 
     const list = screen.queryByRole('listbox');
 
@@ -33,7 +33,7 @@ describe('Component: LanguageSelector', { tags: ['component'] }, () => {
   it.each(Object.entries(languageNames))(
     'lists %s as %s when opened',
     async (_, name) => {
-      render(<LanguageSelector lang='en' onChange={vi.fn()} />);
+      render(<LanguageSelector lang='en-US' onChange={vi.fn()} />);
       openMenu();
 
       expect(await screen.findByRole('option', { name })).toBeTruthy();
@@ -41,34 +41,34 @@ describe('Component: LanguageSelector', { tags: ['component'] }, () => {
   );
 
   it('marks only the current language as selected', async () => {
-    render(<LanguageSelector lang='fr' onChange={vi.fn()} />);
+    render(<LanguageSelector lang='es-ES' onChange={vi.fn()} />);
     openMenu();
 
     const selected = await screen.findAllByRole('option', { selected: true });
 
     expect(selected).toHaveLength(1);
-    expect(selected[0].textContent).toContain(languageNames.fr);
+    expect(selected[0].textContent).toContain(languageNames['es-ES']);
   });
 
   it('calls onChange with the language code when an option is chosen', async () => {
     const onChange = vi.fn<(lang: LanguageCode) => void>();
-    render(<LanguageSelector lang='en' onChange={onChange} />);
+    render(<LanguageSelector lang='en-US' onChange={onChange} />);
     openMenu();
 
     const option = await screen.findByRole('option', {
-      name: languageNames.ja,
+      name: languageNames['es-ES'],
     });
     fireEvent.click(option);
 
-    expect(onChange).toHaveBeenCalledExactlyOnceWith('ja');
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('es-ES');
   });
 
   it('closes the menu after a language is chosen', async () => {
-    render(<LanguageSelector lang='en' onChange={vi.fn()} />);
+    render(<LanguageSelector lang='en-US' onChange={vi.fn()} />);
     openMenu();
 
     const option = await screen.findByRole('option', {
-      name: languageNames.es,
+      name: languageNames['es-ES'],
     });
     fireEvent.click(option);
 

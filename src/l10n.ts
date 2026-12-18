@@ -1,5 +1,16 @@
 import { i18n } from '@lingui/core';
-import { availableLanguages, languageNames } from './lib/l10n/languages';
+
+const availableLanguages = ['en', 'es', 'fr', 'ko', 'nl', 'ja', 'zh'];
+
+const languageNames = {
+  en: 'English',
+  es: 'Español',
+  fr: 'Français',
+  ko: '한국어',
+  nl: 'Nederlands',
+  ja: '日本語',
+  zh: '中文',
+};
 
 async function activate(locale: string, pseudolocalization = false) {
   const { messages } = await import(`src/../locale/${locale}.js`);
