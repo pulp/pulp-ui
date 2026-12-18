@@ -7,9 +7,9 @@ describe('Unit: detectLanguage', { tags: ['unit'] }, () => {
   });
 
   it('returns the first supported language from navigator.languages', () => {
-    vi.stubGlobal('navigator', { languages: ['xx', 'ko-KR', 'en-US'] });
+    vi.stubGlobal('navigator', { languages: ['xx', 'es-ES', 'en-US'] });
 
-    expect(detectLanguage()).toStrictEqual('ko-KR');
+    expect(detectLanguage()).toStrictEqual('es-ES');
   });
 
   it('falls back to en-US when nothing in navigator.languages is supported', () => {

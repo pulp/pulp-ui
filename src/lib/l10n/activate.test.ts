@@ -2,7 +2,7 @@ import { i18n } from '@lingui/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { activate } from './activate';
 
-vi.mock('src/../locale/en.js', () => ({
+vi.mock('src/../locale/next/en.js', () => ({
   messages: { greeting: 'Hello', items: ['one', 'two'] },
 }));
 
@@ -33,5 +33,11 @@ describe('Unit: activate', { tags: ['unit'] }, () => {
       greeting: '»Hello«',
       items: ['»', 'one', 'two', '«'],
     });
+  });
+
+  it('sets document.documentElement.lang to the full BCP 47 locale', async () => {
+    await activate('es-ES');
+
+    expect(document.documentElement.lang).toStrictEqual('es-ES');
   });
 });

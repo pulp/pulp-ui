@@ -1,7 +1,9 @@
+import { lingui } from '@lingui/vite-plugin';
 import { resolve } from 'node:path';
 import { configDefaults, defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  plugins: [lingui({ macroTransform: true })],
   resolve: {
     alias: {
       src: resolve(__dirname, 'src'),
