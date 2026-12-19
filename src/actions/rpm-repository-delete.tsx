@@ -68,57 +68,71 @@ async function listDistributions(repository) {
   return distributions;
 }
 
+// Distributions go first and the repository only once they are all gone, so a
+// failure part way never leaves a distribution serving a deleted repository.
+// If they cannot even be listed, nothing is deleted.
 async function deleteRepository(
   { name, pulp_href, pulpId },
   { addAlert, setState, listQuery },
 ) {
-  const distributionsToDelete = await listDistributions(pulp_href).catch(
-    (e) => {
-      handleHttpError(
-        t`Failed to list distributions, removing only the repository.`,
-        () => null,
-        addAlert,
-      )(e);
-      return [];
-    },
-  );
+  const close = () => setState({ deleteModalOpen: null });
 
-  const deleteRepo = RPMRepositoryAPI.delete(pulpId)
-    .then(({ data }) => {
-      addAlert(taskAlert(data.task, t`Removal started for repository ${name}`));
-      return waitForTaskUrl(data.task);
-    })
-    .catch(
-      handleHttpError(
-        t`Failed to remove repository ${name}`,
-        () => setState({ deleteModalOpen: null }),
-        addAlert,
-      ),
-    );
+  let distributions;
+  try {
+    distributions = await listDistributions(pulp_href);
+  } catch (e) {
+    handleHttpError(
+      t`Failed to list the distributions of repository ${name}, so nothing was deleted.`,
+      close,
+      addAlert,
+    )(e);
+    return;
+  }
 
-  const deleteDistribution = ({ name, pulp_href }) => {
-    const distribution_id = parsePulpIDFromURL(pulp_href);
-    return RPMDistributionAPI.delete(distribution_id)
-      .then(({ data }) => {
+  const deleteDistribution = ({ name: distributionName, pulp_href }) =>
+    RPMDistributionAPI.delete(parsePulpIDFromURL(pulp_href)).then(
+      ({ data }) => {
         addAlert(
-          taskAlert(data.task, t`Removal started for distribution ${name}`),
+          taskAlert(
+            data.task,
+            t`Removal started for distribution ${distributionName}`,
+          ),
         );
         return waitForTaskUrl(data.task);
-      })
-      .catch(
-        handleHttpError(
-          t`Failed to remove distribution ${name}`,
-          () => null,
-          addAlert,
-        ),
-      );
-  };
+      },
+    );
 
-  return Promise.all([
-    deleteRepo,
-    ...distributionsToDelete.map(deleteDistribution),
-  ]).then(() => {
-    setState({ deleteModalOpen: null });
+  const results = await Promise.allSettled(
+    distributions.map(deleteDistribution),
+  );
+  const failed = results.filter(
+    (result): result is PromiseRejectedResult => result.status === 'rejected',
+  );
+  if (failed.length) {
+    failed.forEach(({ reason }) =>
+      handleHttpError(
+        t`Failed to remove a distribution of repository ${name}, so the repository was not deleted.`,
+        () => null,
+        addAlert,
+      )(reason),
+    );
+    close();
     listQuery();
-  });
+    return;
+  }
+
+  try {
+    const { data } = await RPMRepositoryAPI.delete(pulpId);
+    addAlert(taskAlert(data.task, t`Removal started for repository ${name}`));
+    await waitForTaskUrl(data.task);
+  } catch (e) {
+    handleHttpError(
+      t`Failed to remove repository ${name}`,
+      () => null,
+      addAlert,
+    )(e);
+  }
+
+  close();
+  listQuery();
 }
