@@ -1,17 +1,15 @@
 import { msg, t } from '@lingui/core/macro';
 import { Td, Tr } from '@patternfly/react-table';
 import { Link } from 'react-router';
+import { rpmRepositoryCreateAction } from 'src/actions/rpm-repository-create';
+import { rpmRepositoryDeleteAction } from 'src/actions/rpm-repository-delete';
+import { rpmRepositoryEditAction } from 'src/actions/rpm-repository-edit';
+import { rpmRepositorySyncAction } from 'src/actions/rpm-repository-sync';
+import { RPMRemoteAPI } from 'src/api/rpm-remote';
 import {
-  rpmRepositoryCreateAction,
-  rpmRepositoryDeleteAction,
-  rpmRepositoryEditAction,
-  rpmRepositorySyncAction,
-} from 'src/actions';
-import {
-  RPMRemoteAPI,
   RPMRepositoryAPI,
   type RPMRepositoryType,
-} from 'src/api';
+} from 'src/api/rpm-repository';
 import {
   DateComponent,
   ListItemActions,

@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { Td, Tr } from '@patternfly/react-table';
-import { RPMDistributionAPI, type RPMRepositoryType } from 'src/api';
+import { RPMDistributionAPI } from 'src/api/rpm-distribution';
+import { type RPMRepositoryType } from 'src/api/rpm-repository';
 import { ClipboardCopy, DateComponent, DetailList } from 'src/components';
 import { getRepoURL } from 'src/utilities';
 

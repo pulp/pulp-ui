@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { Link } from 'react-router';
-import { type RPMRemoteType, type RPMRepositoryType } from 'src/api';
+import { type RPMRemoteType } from 'src/api/rpm-remote';
+import { type RPMRepositoryType } from 'src/api/rpm-repository';
 import { CopyURL, Details, PulpLabels } from 'src/components';
 import { Paths, formatPath } from 'src/paths';
 import { getRepoURL } from 'src/utilities';

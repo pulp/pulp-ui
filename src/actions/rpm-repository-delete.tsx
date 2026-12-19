@@ -1,5 +1,6 @@
 import { msg, t } from '@lingui/core/macro';
-import { RPMDistributionAPI, RPMRepositoryAPI } from 'src/api';
+import { RPMDistributionAPI } from 'src/api/rpm-distribution';
+import { RPMRepositoryAPI } from 'src/api/rpm-repository';
 import { DeleteRepositoryModal } from 'src/components';
 import {
   handleHttpError,

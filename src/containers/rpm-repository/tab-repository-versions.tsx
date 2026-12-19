@@ -2,7 +2,7 @@ import { t } from '@lingui/core/macro';
 import { Table, Td, Th, Tr } from '@patternfly/react-table';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { RPMRepositoryAPI } from 'src/api';
+import { RPMRepositoryAPI } from 'src/api/rpm-repository';
 import {
   DateComponent,
   DetailList,

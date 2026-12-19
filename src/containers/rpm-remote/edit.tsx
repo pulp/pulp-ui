@@ -1,5 +1,5 @@
 import { msg, t } from '@lingui/core/macro';
-import { RPMRemoteAPI, type RPMRemoteType } from 'src/api';
+import { RPMRemoteAPI, type RPMRemoteType } from 'src/api/rpm-remote';
 import { Page, RemoteForm } from 'src/components';
 import { Paths, formatPath } from 'src/paths';
 import { parsePulpIDFromURL, taskAlert } from 'src/utilities';

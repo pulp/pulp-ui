@@ -1,6 +1,7 @@
 import { msg, t } from '@lingui/core/macro';
-import { rpmRemoteDeleteAction, rpmRemoteEditAction } from 'src/actions';
-import { RPMRemoteAPI, type RPMRemoteType } from 'src/api';
+import { rpmRemoteDeleteAction } from 'src/actions/rpm-remote-delete';
+import { rpmRemoteEditAction } from 'src/actions/rpm-remote-edit';
+import { RPMRemoteAPI, type RPMRemoteType } from 'src/api/rpm-remote';
 import { PageWithTabs } from 'src/components';
 import { Paths, formatPath } from 'src/paths';
 import { DetailsTab } from './tab-details';

@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { Td, Tr } from '@patternfly/react-table';
-import { RPMPackageAPI, type RPMRepositoryType } from 'src/api';
+import { RPMPackageAPI } from 'src/api';
+import { type RPMRepositoryType } from 'src/api/rpm-repository';
 import { DetailList } from 'src/components';
 
 interface TabProps {

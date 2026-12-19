@@ -1,9 +1,9 @@
 import { msg, t } from '@lingui/core/macro';
+import { RPMDistributionAPI } from 'src/api/rpm-distribution';
 import {
-  RPMDistributionAPI,
   RPMRepositoryAPI,
   type RPMRepositoryType,
-} from 'src/api';
+} from 'src/api/rpm-repository';
 import { Page, RepositoryForm } from 'src/components';
 import { Paths, formatPath } from 'src/paths';
 import { parsePulpIDFromURL, taskAlert } from 'src/utilities';

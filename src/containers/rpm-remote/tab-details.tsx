@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { type RPMRemoteType } from 'src/api';
+import { type RPMRemoteType } from 'src/api/rpm-remote';
 import {
   CopyURL,
   Details,

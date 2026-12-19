@@ -1,5 +1,5 @@
 import { msg, t } from '@lingui/core/macro';
-import { RPMRemoteAPI } from 'src/api';
+import { RPMRemoteAPI } from 'src/api/rpm-remote';
 import { DeleteRemoteModal } from 'src/components';
 import {
   handleHttpError,

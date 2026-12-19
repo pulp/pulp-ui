@@ -1,5 +1,5 @@
 import { msg, t } from '@lingui/core/macro';
-import { RPMRepositoryAPI } from 'src/api';
+import { RPMRepositoryAPI } from 'src/api/rpm-repository';
 import { SyncModal } from 'src/components';
 import { handleHttpError, parsePulpIDFromURL, taskAlert } from 'src/utilities';
 import { Action } from './action';
