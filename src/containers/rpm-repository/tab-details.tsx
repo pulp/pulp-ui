@@ -55,10 +55,6 @@ export const DetailsTab = ({ item }: TabProps) => {
           value: item?.autopublish ? t`Enabled` : t`Disabled`,
         },
         {
-          label: t`Autopublish`,
-          value: item?.autopublish ? t`Enabled` : t`Disabled`,
-        },
-        {
           label: t`Retained package versions`,
           value: item?.retain_package_versions || t`All`,
         },
