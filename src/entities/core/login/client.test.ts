@@ -2,7 +2,7 @@ import type { LoginResponse } from '@pulp-ui/sdk/core/models/login/login-respons
 import { HttpResponse, http } from 'msw';
 import { setupServer } from 'msw/node';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { LoginClient } from './client';
+import { INVALID_CREDENTIALS_ERROR, LoginClient } from './client';
 
 describe('Integration: LoginClient', { tags: ['integration'] }, () => {
   const server = setupServer();
@@ -60,7 +60,7 @@ describe('Integration: LoginClient', { tags: ['integration'] }, () => {
 
     await expect(
       LoginClient.login({ username: 'admin', password: 'wrong' }),
-    ).rejects.toMatchObject({ status: 401 });
+    ).rejects.toMatchObject({ name: INVALID_CREDENTIALS_ERROR });
   });
 
   it('login rejects when a 201 response is missing a required field', async () => {

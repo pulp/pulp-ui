@@ -7,6 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       src: resolve(__dirname, 'src'),
+      static: resolve(__dirname, 'static'),
     },
   },
   test: {
@@ -35,6 +36,8 @@ export default defineConfig({
         '**/*.css',
         'packages/sdk/src/core/**',
         'packages/sdk/dist/**',
+        'static/**',
+        'locale/**',
       ],
     },
     exclude: [...configDefaults.exclude],

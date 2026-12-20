@@ -74,18 +74,13 @@
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: var(--pf-v5-global--spacer--2xl);
+  gap: var(--pf-v5-global--spacer--xl);
 }
 
-.pulp-login-form .pulp-text-field.pf-v5-c-form-control {
-  --pf-v5-c-form-control--BorderRadius: 21px;
-  --pf-v5-c-form-control--before--BorderRadius: 21px;
-  min-height: 69px;
-}
-
-.pulp-login-form .pulp-text-field.pf-v5-c-form-control::before,
-.pulp-login-form .pulp-text-field.pf-v5-c-form-control > input {
-  border-radius: 21px;
+.pulp-login-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-v5-global--spacer--sm);
 }
 
 .pulp-login-submit {

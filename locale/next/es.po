@@ -10,64 +10,64 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/routes/next/login/route.tsx
 msgid "login.status.checking"
-msgstr ""
+msgstr "Comprobando el estado del sistema..."
 
 #. js-lingui-explicit-id
 #: src/routes/next/login/route.tsx
 msgid "login.forgot"
-msgstr ""
+msgstr "¿Olvidaste tu contraseña? Contacta a un administrador"
 
 #. js-lingui-explicit-id
 #: src/routes/next/login/route.tsx
 msgid "login.password.label"
-msgstr ""
+msgstr "Contraseña"
 
 #. js-lingui-explicit-id
 #: src/entities/core/login/model.ts
 msgid "credentials.schema.password.min"
-msgstr ""
+msgstr "La contraseña es obligatoria"
 
 #. js-lingui-explicit-id
 #: src/routes/next/login/route.tsx
 msgid "login.submit"
-msgstr ""
+msgstr "Iniciar sesión"
 
 #. js-lingui-explicit-id
 #: src/routes/next/login/route.tsx
 msgid "login.heading"
-msgstr ""
+msgstr "Inicia sesión en Pulp"
 
 #. js-lingui-explicit-id
 #: src/components/molecules/status-indicator/status-presentation.ts
 msgid "status.warning"
-msgstr ""
+msgstr "Estado del sistema: Rendimiento degradado"
 
 #. js-lingui-explicit-id
 #: src/components/molecules/status-indicator/status-presentation.ts
 msgid "status.danger"
-msgstr ""
+msgstr "Estado del sistema: Servicio no disponible"
 
 #. js-lingui-explicit-id
 #: src/components/molecules/status-indicator/status-presentation.ts
 msgid "status.success"
-msgstr ""
+msgstr "Estado del sistema: Servicios operativos"
 
 #. js-lingui-explicit-id
 #: src/routes/next/login/route.tsx
 msgid "login.subtext"
-msgstr ""
+msgstr "Usa las credenciales de tu cuenta de Pulp para continuar."
 
 #. js-lingui-explicit-id
 #: src/routes/next/login/route.tsx
 msgid "login.username.label"
-msgstr ""
+msgstr "Usuario"
 
 #. js-lingui-explicit-id
 #: src/entities/core/login/model.ts
 msgid "credentials.schema.username.min"
-msgstr ""
+msgstr "El nombre de usuario es obligatorio"
 
 #. js-lingui-explicit-id
 #: src/entities/core/login/model.ts
 msgid "credentials.schema.username.colon"
-msgstr ""
+msgstr "El nombre de usuario no debe contener dos puntos."

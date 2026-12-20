@@ -41,15 +41,13 @@ const TextField: FC<TextFieldProps> = ({
         aria-describedby={error ? `${id}-error` : undefined}
         value={value}
       />
-      {error && (
         <FormHelperText>
           <HelperText>
-            <HelperTextItem id={`${id}-error`} variant='error'>
+            <HelperTextItem id={`${id}-error`} variant={error ? 'error' : 'default'}>
               {error}
             </HelperTextItem>
           </HelperText>
         </FormHelperText>
-      )}
     </FormGroup>
   );
 };

@@ -40,7 +40,7 @@ msgstr "Sign in to Pulp"
 #. js-lingui-explicit-id
 #: src/components/molecules/status-indicator/status-presentation.ts
 msgid "status.warning"
-msgstr "System Status: Degraded Performanc"
+msgstr "System Status: Degraded Performance"
 
 #. js-lingui-explicit-id
 #: src/components/molecules/status-indicator/status-presentation.ts

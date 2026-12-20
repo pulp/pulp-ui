@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from '@lingui/core/macro';
+import { HelperText, HelperTextItem } from '@patternfly/react-core';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import type { FC } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -9,12 +10,16 @@ import { StatusIndicator } from '../../../components/molecules/status-indicator/
 import { statusPresentation } from '../../../components/molecules/status-indicator/status-presentation';
 import { TextField } from '../../../components/molecules/text-field/text-field';
 import { ThemeToggle } from '../../../components/molecules/theme-toggle/theme-toggle';
-import { LoginClient } from '../../../entities/core/login/client';
+import {
+  INVALID_CREDENTIALS_ERROR,
+  LoginClient,
+} from '../../../entities/core/login/client';
 import {
   type Credentials,
   credentialsSchema,
 } from '../../../entities/core/login/model';
 import { StatusClient } from '../../../entities/core/status/client';
+import { isNamedError } from '../../../lib/errors/named-error';
 import { useLang } from '../../../lib/l10n/use-lang';
 import './login.css';
 
@@ -95,6 +100,22 @@ const LoginPage: FC = () => {
                 />
               )}
             />
+            <div className='pulp-login-actions'>
+              {loginMutation.isError && (
+                <div role='alert'>
+                  <HelperText>
+                    <HelperTextItem variant='error' hasIcon>
+                      {isNamedError(
+                        loginMutation.error,
+                        INVALID_CREDENTIALS_ERROR,
+                      )
+                        ? 'Invalid username or password.'
+                        : 'Something went wrong. Please try again.'}
+                    </HelperTextItem>
+                  </HelperText>
+                </div>
+              )}
+            </div>
             <button
               className='pulp-login-submit'
               type='submit'
