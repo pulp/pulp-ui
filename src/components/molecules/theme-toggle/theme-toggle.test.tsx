@@ -1,8 +1,14 @@
+import { i18n } from '@lingui/core';
 import { MoonIconConfig, SunIconConfig } from '@patternfly/react-icons';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { ThemeContext } from '../../../lib/theme/theme-context';
 import { ThemeToggle } from './theme-toggle';
+
+beforeAll(() => {
+  i18n.load('en', {});
+  i18n.activate('en');
+});
 
 afterEach(cleanup);
 

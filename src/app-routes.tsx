@@ -72,10 +72,14 @@ import {
 } from 'src/containers';
 import { Paths, formatPath } from 'src/paths';
 import { config } from 'src/ui-config';
-import { loginURL } from 'src/utilities';
+import { detectLanguage } from './lib/l10n/detect-language';
 import { languageLoader } from './routes/next/lang-loader';
-import { LoginPage as NextLoginPage, loginPath } from './routes/next/login/route';
+import {
+  LoginPage as NextLoginPage,
+  loginPath,
+} from './routes/next/login/route';
 import { useUserContext } from './user-context';
+import { loginURL } from './utilities/login-url';
 
 interface IRouteConfig {
   beta?: boolean;
@@ -452,6 +456,10 @@ const dataRoutes = [
           ...appRoutes(),
           { path: '*', element: <NotFound /> },
         ],
+      },
+      {
+        path: '/next',
+        loader: () => redirect(`/next/${detectLanguage()}/login`),
       },
       {
         path: '/next/:lang',

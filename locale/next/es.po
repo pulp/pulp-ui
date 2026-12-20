@@ -6,6 +6,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. js-lingui-explicit-id
 #: src/routes/next/login/route.tsx
@@ -16,6 +17,11 @@ msgstr "Comprobando el estado del sistema..."
 #: src/routes/next/login/route.tsx
 msgid "login.forgot"
 msgstr "¿Olvidaste tu contraseña? Contacta a un administrador"
+
+#. js-lingui-explicit-id
+#: src/routes/next/login/route.tsx
+msgid "login.invalidCredentials"
+msgstr "Usuario o contraseña no válidos."
 
 #. js-lingui-explicit-id
 #: src/routes/next/login/route.tsx
@@ -36,6 +42,21 @@ msgstr "Iniciar sesión"
 #: src/routes/next/login/route.tsx
 msgid "login.heading"
 msgstr "Inicia sesión en Pulp"
+
+#. js-lingui-explicit-id
+#: src/routes/next/login/route.tsx
+msgid "login.genericError"
+msgstr "Algo salió mal. Inténtalo de nuevo."
+
+#. js-lingui-explicit-id
+#: src/components/molecules/theme-toggle/theme-toggle.tsx
+msgid "themeToggle.switchToDark"
+msgstr "Cambiar a modo oscuro"
+
+#. js-lingui-explicit-id
+#: src/components/molecules/theme-toggle/theme-toggle.tsx
+msgid "themeToggle.switchToLight"
+msgstr "Cambiar a modo claro"
 
 #. js-lingui-explicit-id
 #: src/components/molecules/status-indicator/status-presentation.ts

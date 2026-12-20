@@ -109,20 +109,26 @@ const LoginPage: FC = () => {
                         loginMutation.error,
                         INVALID_CREDENTIALS_ERROR,
                       )
-                        ? 'Invalid username or password.'
-                        : 'Something went wrong. Please try again.'}
+                        ? t({
+                            id: 'login.invalidCredentials',
+                            message: 'Invalid username or password.',
+                          })
+                        : t({
+                            id: 'login.genericError',
+                            message: 'Something went wrong. Please try again.',
+                          })}
                     </HelperTextItem>
                   </HelperText>
                 </div>
               )}
+              <button
+                className='pulp-login-submit'
+                type='submit'
+                disabled={loginMutation.isPending}
+              >
+                {t({ id: 'login.submit', message: 'Sign In' })}
+              </button>
             </div>
-            <button
-              className='pulp-login-submit'
-              type='submit'
-              disabled={loginMutation.isPending}
-            >
-              {t({ id: 'login.submit', message: 'Sign In' })}
-            </button>
           </form>
           <p className='pulp-login-forgot'>
             {t({

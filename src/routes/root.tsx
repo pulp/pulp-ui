@@ -16,8 +16,9 @@ function Root() {
 
   const isNextRoute =
     location.pathname === '/next' || location.pathname.startsWith('/next/');
+  const isNextEnabled = true;
 
-  if (isNextRoute) {
+  if (isNextRoute && isNextEnabled) {
     return (
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
