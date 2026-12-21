@@ -10,7 +10,7 @@
     "@lingui/react": "^6.11.0",
     "@patternfly/patternfly": "^5.4.2",
     "@patternfly/react-core": "^5.4.14",
-    "@patternfly/react-icons": "5.2.1",
+    "@patternfly/react-icons": "5.4.2",
     "@patternfly/react-table": "^5.4.16",
     "@pulp-ui/sdk": "0.0.1",
     "axios": "^1.20.0",
