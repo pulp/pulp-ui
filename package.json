@@ -54,11 +54,11 @@
     "commander": "15.0.0",
     "copy-webpack-plugin": "^14.0.0",
     "css-loader": "^7.1.2",
-    "cypress": "16.2.1",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-cypress": "^7.2.1",
     "eslint-plugin-lingui": "^0.17.0",
+    "cypress": "16.6.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-storybook": "11.0.5",
     "fork-ts-checker-webpack-plugin": "9.2.0",
@@ -146,7 +146,7 @@
     "npm": ">=10"
   },
   "allowScripts": {
-    "cypress@16.0.0": true,
+    "cypress@16.6.0": true,
     "esbuild@0.28.2": true,
     "msw@2.15.0": true,
     "cypress@16.2.1": true,
