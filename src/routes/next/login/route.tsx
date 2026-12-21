@@ -25,6 +25,19 @@ import './login.css';
 
 const loginPath = 'login';
 
+const getLoginErrorMessage = (error: unknown): string => {
+  if (isNamedError(error, INVALID_CREDENTIALS_ERROR)) {
+    return t({
+      id: 'login.invalidCredentials',
+      message: 'Invalid username or password.',
+    });
+  }
+  return t({
+    id: 'login.genericError',
+    message: 'Something went wrong. Please try again.',
+  });
+};
+
 const LoginPage: FC = () => {
   const { lang, setLang } = useLang();
   const {
@@ -39,7 +52,7 @@ const LoginPage: FC = () => {
   const loginMutation = useMutation({
     mutationFn: (credentials: Credentials) => LoginClient.login(credentials),
     onSuccess: (login) => {
-      // TODO: Add redirect to new dashboard page.
+      // TODO(#432): Add redirect to new dashboard page.
       console.log('Logged in as', login.username);
     },
   });
@@ -101,26 +114,18 @@ const LoginPage: FC = () => {
               )}
             />
             <div className='pulp-login-actions'>
-              {loginMutation.isError && (
-                <div role='alert'>
-                  <HelperText>
-                    <HelperTextItem variant='error' hasIcon>
-                      {isNamedError(
-                        loginMutation.error,
-                        INVALID_CREDENTIALS_ERROR,
-                      )
-                        ? t({
-                            id: 'login.invalidCredentials',
-                            message: 'Invalid username or password.',
-                          })
-                        : t({
-                            id: 'login.genericError',
-                            message: 'Something went wrong. Please try again.',
-                          })}
-                    </HelperTextItem>
-                  </HelperText>
-                </div>
-              )}
+              <div role={loginMutation.isError ? 'alert' : undefined}>
+                <HelperText>
+                  <HelperTextItem
+                    variant={loginMutation.isError ? 'error' : 'default'}
+                    hasIcon={loginMutation.isError}
+                  >
+                    {loginMutation.isError
+                      ? getLoginErrorMessage(loginMutation.error)
+                      : '\u00A0'}
+                  </HelperTextItem>
+                </HelperText>
+              </div>
               <button
                 className='pulp-login-submit'
                 type='submit'

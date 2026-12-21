@@ -9,15 +9,17 @@ describe('Unit: isApiError', { tags: ['unit'] }, () => {
   });
 
   it('returns false for a plain Error with no status', () => {
-    expect(isApiError(new Error('failed'))).toStrictEqual(false)
+    expect(isApiError(new Error('failed'))).toStrictEqual(false);
   });
 
   it('returns false for an Error with a non-numeric status', () => {
-    expect(isApiError(Object.assign(new Error('failed'), { status: '401' }))).toStrictEqual(false);
+    expect(
+      isApiError(Object.assign(new Error('failed'), { status: '401' })),
+    ).toStrictEqual(false);
   });
 
   it('returns false for an non-Error value', () => {
     expect(isApiError({ status: 401 })).toStrictEqual(false);
     expect(isApiError(null)).toStrictEqual(false);
-  })
+  });
 });

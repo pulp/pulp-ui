@@ -2,20 +2,25 @@
   --pulp-theme-toggle-bg: #ffffff;
   --pulp-theme-toggle-icon: #515154;
   --pulp-theme-toggle-bg-hover: #f3f4f8;
+  --pulp-theme-toggle-border: rgb(255 226 235/5%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 53px;
   height: 53px;
   border-radius: 50%;
+  border: none;
   background-color: var(--pulp-theme-toggle-bg);
   color: var(--pulp-theme-toggle-icon);
+  box-shadow: inset 0 0 0 var(--pf-v5-global--BorderWidth--sm)
+    var(--pf-v5-global--BorderColor--100);
 }
 
 :where(.pf-v5-theme-dark) .pulp-theme-toggle.pf-v5-c-button {
   --pulp-theme-toggle-bg: #1e2026;
   --pulp-theme-toggle-icon: #b8bbbe;
   --pulp-theme-toggle-bg-hover: #2a2d35;
+  --pulp-theme-toggle-border: rgb(60 63 66 / 50%);
 }
 
 .pulp-theme-toggle.pf-v5-c-button:hover,

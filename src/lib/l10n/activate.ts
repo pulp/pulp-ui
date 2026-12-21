@@ -1,5 +1,5 @@
 import { i18n } from '@lingui/core';
-import { catalogLocales, type LanguageCode } from './languages';
+import { type LanguageCode, catalogLocales } from './languages';
 
 const activate = async (
   locale: LanguageCode,

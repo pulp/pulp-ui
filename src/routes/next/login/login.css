@@ -74,7 +74,7 @@
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: var(--pf-v5-global--spacer--xl);
+  gap: var(--pf-v5-global--spacer--md);
 }
 
 .pulp-login-actions {

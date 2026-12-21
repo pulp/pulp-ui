@@ -10,11 +10,11 @@ import {
 import type { ReactNode } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { StatusClient } from '../../../entities/core/status/client';
 import {
   INVALID_CREDENTIALS_ERROR,
   LoginClient,
 } from '../../../entities/core/login/client';
+import { StatusClient } from '../../../entities/core/status/client';
 import { createNamedError } from '../../../lib/errors/named-error';
 import { ThemeProvider } from '../../../lib/theme/theme-context';
 import { LoginPage } from './route';

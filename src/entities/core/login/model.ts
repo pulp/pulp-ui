@@ -58,15 +58,13 @@ const credentialsSchema = z.object({
         }),
     })
     .max(loginUpdateResponseUsernameMax),
-  password: z
-    .string()
-    .min(1, {
-      error: () =>
-        t({
-          id: 'credentials.schema.password.min',
-          message: 'Password is required',
-        }),
-    }),
+  password: z.string().min(1, {
+    error: () =>
+      t({
+        id: 'credentials.schema.password.min',
+        message: 'Password is required',
+      }),
+  }),
 });
 
 type Credentials = z.infer<typeof credentialsSchema>;
