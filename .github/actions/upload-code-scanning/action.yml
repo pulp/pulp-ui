@@ -53,7 +53,7 @@ runs:
         done
 
     - name: Upload all SARIF results
-      uses: github/codeql-action/upload-sarif@v4.39.5
+      uses: github/codeql-action/upload-sarif@v4.39.6
       with:
         sarif_file: ./sarif-input
         ref: ${{ inputs.ref }}
