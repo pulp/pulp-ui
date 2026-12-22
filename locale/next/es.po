@@ -1,0 +1,94 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-18 22:48+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. js-lingui-explicit-id
+#: src/routes/next/login/route.tsx
+msgid "login.status.checking"
+msgstr "Comprobando el estado del sistema..."
+
+#. js-lingui-explicit-id
+#: src/routes/next/login/route.tsx
+msgid "login.forgot"
+msgstr "¿Olvidaste tu contraseña? Contacta a un administrador"
+
+#. js-lingui-explicit-id
+#: src/routes/next/login/route.tsx
+msgid "login.invalidCredentials"
+msgstr "Usuario o contraseña no válidos."
+
+#. js-lingui-explicit-id
+#: src/routes/next/login/route.tsx
+msgid "login.password.label"
+msgstr "Contraseña"
+
+#. js-lingui-explicit-id
+#: src/entities/core/login/model.ts
+msgid "credentials.schema.password.min"
+msgstr "La contraseña es obligatoria"
+
+#. js-lingui-explicit-id
+#: src/routes/next/login/route.tsx
+msgid "login.submit"
+msgstr "Iniciar sesión"
+
+#. js-lingui-explicit-id
+#: src/routes/next/login/route.tsx
+msgid "login.heading"
+msgstr "Inicia sesión en Pulp"
+
+#. js-lingui-explicit-id
+#: src/routes/next/login/route.tsx
+msgid "login.genericError"
+msgstr "Algo salió mal. Inténtalo de nuevo."
+
+#. js-lingui-explicit-id
+#: src/components/molecules/theme-toggle/theme-toggle.tsx
+msgid "themeToggle.switchToDark"
+msgstr "Cambiar a modo oscuro"
+
+#. js-lingui-explicit-id
+#: src/components/molecules/theme-toggle/theme-toggle.tsx
+msgid "themeToggle.switchToLight"
+msgstr "Cambiar a modo claro"
+
+#. js-lingui-explicit-id
+#: src/components/molecules/status-indicator/status-presentation.ts
+msgid "status.warning"
+msgstr "Estado del sistema: Rendimiento degradado"
+
+#. js-lingui-explicit-id
+#: src/components/molecules/status-indicator/status-presentation.ts
+msgid "status.danger"
+msgstr "Estado del sistema: Servicio no disponible"
+
+#. js-lingui-explicit-id
+#: src/components/molecules/status-indicator/status-presentation.ts
+msgid "status.success"
+msgstr "Estado del sistema: Servicios operativos"
+
+#. js-lingui-explicit-id
+#: src/routes/next/login/route.tsx
+msgid "login.subtext"
+msgstr "Usa las credenciales de tu cuenta de Pulp para continuar."
+
+#. js-lingui-explicit-id
+#: src/routes/next/login/route.tsx
+msgid "login.username.label"
+msgstr "Usuario"
+
+#. js-lingui-explicit-id
+#: src/entities/core/login/model.ts
+msgid "credentials.schema.username.min"
+msgstr "El nombre de usuario es obligatorio"
+
+#. js-lingui-explicit-id
+#: src/entities/core/login/model.ts
+msgid "credentials.schema.username.colon"
+msgstr "El nombre de usuario no debe contener dos puntos."

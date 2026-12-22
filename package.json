@@ -8,11 +8,13 @@
     "@babel/runtime": "^7.28.4",
     "@lingui/core": "^6.13.0",
     "@lingui/react": "^6.13.0",
+    "@hookform/resolvers": "7.0.15",
     "@patternfly/patternfly": "^5.4.2",
     "@patternfly/react-core": "^5.4.14",
     "@patternfly/react-icons": "5.4.2",
     "@patternfly/react-table": "^5.4.16",
     "@pulp-ui/sdk": "0.0.1",
+    "@tanstack/react-query": "5.108.1",
     "axios": "^1.20.0",
     "classnames": "^2.5.1",
     "compare-versions": "^6.1.1",
@@ -22,8 +24,10 @@
     "luxon": "^3.7.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-hook-form": "7.93.0",
     "react-markdown": "^10.1.0",
-    "react-router": "^7.18.5"
+    "react-router": "^7.18.5",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@babel/core": "^7.29.6",
@@ -34,6 +38,7 @@
     "@eslint/js": "^10.0.1",
     "@lingui/babel-plugin-lingui-macro": "^6.13.0",
     "@lingui/cli": "^6.13.0",
+    "@lingui/vite-plugin": "6.13.0",
     "@ls-lint/ls-lint": "^2.3.1",
     "@storybook/addon-webpack5-compiler-swc": "4.0.3",
     "@storybook/react-webpack5": "10.5.10",
@@ -49,14 +54,14 @@
     "commander": "15.0.0",
     "copy-webpack-plugin": "^14.0.0",
     "css-loader": "^7.1.2",
-    "cypress": "16.2.1",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-cypress": "^7.2.1",
     "eslint-plugin-lingui": "^0.17.0",
+    "cypress": "16.6.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-storybook": "11.0.5",
-    "fork-ts-checker-webpack-plugin": "^9.1.0",
+    "fork-ts-checker-webpack-plugin": "9.2.0",
     "globals": "^16.5.0",
     "happy-dom": "21.0.4",
     "html-webpack-plugin": "^5.6.5",
@@ -80,8 +85,7 @@
     "vitest": "5.1.2",
     "webpack": "5.110.3",
     "webpack-cli": "7.2.3",
-    "webpack-dev-server": "6.0.0",
-    "zod": "4.6.7"
+    "webpack-dev-server": "6.0.0"
   },
   "overrides": {
     "systeminformation": "5.33.16",
@@ -89,7 +93,11 @@
     "webpack-dev-middleware": "8.3.0",
     "fork-ts-checker-webpack-plugin": {
       "minimatch": "11.0.12"
-    }
+    },
+    "semver@5.7.2": "5.7.3",
+    "semver@6.3.1": "6.3.2",
+    "semver@7.6.2": "7.8.6",
+    "semver@7.8.5": "7.8.6"
   },
   "scripts": {
     "prepare": "npm run build -w @pulp-ui/sdk",
@@ -101,8 +109,10 @@
     "eslint": "eslint src/ config/ cypress/",
     "eslint:fix": "eslint --fix src/ config/ cypress/",
     "find-unused-exports": "npx find-unused-exports --module-glob 'src/**/*.{js,ts,jsx,tsx}' --resolve-file-extensions 'tsx,ts,jsx,js' --resolve-index-files",
-    "gettext:compile": "lingui compile",
-    "gettext:extract": "lingui extract",
+    "gettext:compile": "lingui compile --config lingui.config.js",
+    "gettext:compile:next": "lingui compile --config lingui.next.config.ts",
+    "gettext:extract": "lingui extract --config lingui.config.js",
+    "gettext:extract:next": "lingui extract --config lingui.next.config.ts",
     "imports-to-relative": "perl -i -pe 's#from '\\''src/#from '\\''../#' src/*/*.* ; perl -i -pe 's#from '\\''src/#from '\\''../../#' src/*/*/*.* ; perl -i -pe 's#from '\\''src/#from '\\''../../../#' src/*/*/*/*.*",
     "imports-to-src": "perl -i -pe 's#from '\\''\\.\\./#from '\\''src/#' src/*/*.* ; perl -i -pe 's#from '\\''\\.\\./\\.\\./#from '\\''src/#' src/*/*/*.* ; perl -i -pe 's#from '\\''\\.\\./\\.\\./\\.\\./#from '\\''src/#' src/*/*/*/*.*",
     "lint": "npm-run-all lint:*",
@@ -121,7 +131,7 @@
     "prettier": "prettier --write .",
     "prettier:check": "prettier -l .",
     "sort-exports": "perl -i -pe 's/^export/import/' src/**/index.ts ; npm run prettier ; perl -i -pe 's/^import/export/' src/**/index.ts",
-    "start": "NODE_ENV=development webpack serve --config config/start.config.js",
+    "start": "webpack serve --config config/start.config.js",
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build",
     "test": "vitest run",
@@ -136,7 +146,7 @@
     "npm": ">=10"
   },
   "allowScripts": {
-    "cypress@16.0.0": true,
+    "cypress@16.6.0": true,
     "esbuild@0.28.2": true,
     "msw@2.15.0": true,
     "cypress@16.2.1": true,

@@ -6,6 +6,11 @@ export default defineConfig({
     {
       path: '<rootDir>/locale/{locale}',
       include: ['<rootDir>/src'],
+      exclude: [
+        '<rootDir>/src/routes/next',
+        '<rootDir>/src/components/molecules',
+        '<rootDir>/src/lib/l10n',
+      ],
     },
   ],
   format: formatter({ lineNumbers: false }),

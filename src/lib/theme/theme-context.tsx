@@ -37,19 +37,7 @@ const ThemeProvider: FC<PropsWithChildren> = ({ children }) => {
   useEffect(() => applyThemeClass(isDark), [isDark]);
 
   const toggleTheme = (): void => {
-    let nextTheme: Theme | null;
-
-    switch (preference) {
-      case 'light':
-        nextTheme = 'dark';
-        break;
-      case 'dark':
-        nextTheme = null;
-        break;
-      default:
-        nextTheme = 'light';
-        break;
-    }
+    const nextTheme = isDark ? 'light' : ('dark' satisfies Theme);
 
     writeStoredTheme(nextTheme);
     setPreference(nextTheme);

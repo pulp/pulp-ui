@@ -23,6 +23,12 @@
   --pf-v5-c-form-control--before--BorderLeftWidth: 1px;
   --pf-v5-c-form-control--after--BorderBottomWidth: 0;
   --pf-v5-c-form-control--BorderRadius: 12px;
+  --pf-v5-c-form-control__icon--PaddingTop: var(
+    --pf-v5-c-form-control--PaddingTop
+  );
+  --pf-v5-c-form-control__icon--PaddingLeft: var(
+    --pf-v5-c-form-control--PaddingLeft
+  );
   border-radius: 12px;
   min-height: 3.5rem;
   border: none;

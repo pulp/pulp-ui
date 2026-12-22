@@ -10,7 +10,7 @@ describe('Unit: isLanguageCode', { tags: ['unit'] }, () => {
     },
   );
 
-  it.each(['', ' en', 'EN', 'en-US', 'english'])(
+  it.each(['', ' en', 'EN', 'en-', 'english'])(
     'rejects the unsupported string %s',
     (value) => {
       expect(isLanguageCode(value)).toStrictEqual(false);

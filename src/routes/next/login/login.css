@@ -1,0 +1,125 @@
+.pulp-login-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f9f9ff;
+}
+
+:where(.pf-v5-theme-dark) .pulp-login-page {
+  background: linear-gradient(180deg, #1f2128 0%, #14161b 100%);
+}
+
+.pulp-login-topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--pf-v5-global--spacer--sm);
+  padding: var(--pf-v5-global--spacer--lg);
+}
+
+.pulp-login-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulp-login-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-v5-global--spacer--sm);
+  padding: var(--pf-v5-global--spacer--lg);
+}
+
+.pulp-login-card {
+  --pulp-login-card-bg: #ffffff;
+  width: 560px;
+  max-width: calc(100% - var(--pf-v5-global--spacer--xl) * 2);
+  padding: var(--pf-v5-global--spacer--2xl) var(--pf-v5-global--spacer--xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 24px;
+  border: 1px solid rgb(255 255 255 / 50%);
+  background-color: var(--pulp-login-card-bg);
+  box-shadow: var(--pf-v5-global--BoxShadow--sm);
+}
+
+:where(.pf-v5-theme-dark) .pulp-login-card {
+  --pulp-login-card-bg: #1e2026;
+  border-color: rgb(60 63 66 / 50%);
+  box-shadow: none;
+}
+
+.pulp-login-logo {
+  height: 85px;
+  width: auto;
+  margin-bottom: var(--pf-v5-global--spacer--md);
+}
+
+.pulp-login-subtext {
+  margin: var(--pf-v5-global--spacer--sm) 0 var(--pf-v5-global--spacer--lg);
+  font-size: var(--pf-v5-global--FontSize--lg);
+  color: #86868b;
+}
+
+:where(.pf-v5-theme-dark) .pulp-login-subtext {
+  color: #b8bbbe;
+}
+
+.pulp-login-form {
+  width: 100%;
+  max-width: 437px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-v5-global--spacer--md);
+}
+
+.pulp-login-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-v5-global--spacer--sm);
+}
+
+.pulp-login-submit {
+  width: 100%;
+  height: 69px;
+  border: none;
+  border-radius: 21px;
+  padding: var(--pf-v5-global--spacer--md);
+  background-color: #0066cc;
+  color: #ffffff;
+  font-size: var(--pf-v5-global--FontSize--lg);
+  font-weight: var(--pf-v5-global--FontWeight--normal);
+  cursor: pointer;
+}
+
+.pulp-login-heading {
+  margin: 0;
+  font-size: var(--pf-v5-global--FontSize--4xl);
+  font-weight: var(--pf-v5-global--FontWeight--bold);
+  color: #1d1d1f;
+}
+
+:where(.pf-v5-theme-dark) .pulp-login-heading {
+  color: #f5f5f7;
+}
+
+.pulp-login-forgot {
+  margin: var(--pf-v5-global--spacer--2xl) 0 0;
+  font-size: var(--pf-v5-global--FontSize--sm);
+  color: #86868b;
+}
+
+@media (max-width: 576px) {
+  .pulp-login-card {
+    padding: var(--pf-v5-global--spacer--lg) var(--pf-v5-global--spacer--md);
+  }
+
+  .pulp-login-topbar,
+  .pulp-login-footer {
+    padding: var(--pf-v5-global--spacer--2xl);
+  }
+}

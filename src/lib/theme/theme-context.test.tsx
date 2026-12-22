@@ -98,7 +98,7 @@ describe('Component: ThemeProvider', { tags: ['component'] }, () => {
     expect(result.current.isDark).toStrictEqual(true);
   });
 
-  it('cycles light -> dark -> system -> light on successive toggles', () => {
+  it('toggles directly between light and dark with no intermediate state', () => {
     vi.mocked(readStoredTheme).mockReturnValueOnce('light');
     vi.mocked(getSystemTheme).mockReturnValueOnce('light');
     vi.mocked(subscribeToSystemTheme).mockReturnValueOnce(() => undefined);
@@ -107,17 +107,10 @@ describe('Component: ThemeProvider', { tags: ['component'] }, () => {
 
     act(() => result.current.toggleTheme());
     expect(result.current.isDark).toStrictEqual(true);
-    expect(result.current.isSystemDefault).toStrictEqual(false);
     expect(writeStoredTheme).toHaveBeenNthCalledWith(1, 'dark');
 
     act(() => result.current.toggleTheme());
     expect(result.current.isDark).toStrictEqual(false);
-    expect(result.current.isSystemDefault).toStrictEqual(true);
-    expect(writeStoredTheme).toHaveBeenNthCalledWith(2, null);
-
-    act(() => result.current.toggleTheme());
-    expect(result.current.isDark).toStrictEqual(false);
-    expect(result.current.isSystemDefault).toStrictEqual(false);
-    expect(writeStoredTheme).toHaveBeenNthCalledWith(3, 'light');
+    expect(writeStoredTheme).toHaveBeenNthCalledWith(2, 'light');
   });
 });

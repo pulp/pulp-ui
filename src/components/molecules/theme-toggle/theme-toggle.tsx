@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import { Button } from '@patternfly/react-core';
 import MoonIcon from '@patternfly/react-icons/dist/esm/icons/moon-icon';
 import SunIcon from '@patternfly/react-icons/dist/esm/icons/sun-icon';
@@ -11,7 +12,17 @@ const ThemeToggle: FC = () => {
     <Button
       className='pulp-theme-toggle'
       onClick={toggleTheme}
-      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      aria-label={
+        isDark
+          ? t({
+              id: 'themeToggle.switchToLight',
+              message: 'Switch to light mode',
+            })
+          : t({
+              id: 'themeToggle.switchToDark',
+              message: 'Switch to dark mode',
+            })
+      }
     >
       {isDark ? <SunIcon /> : <MoonIcon />}
     </Button>

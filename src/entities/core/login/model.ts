@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import { LoginResponse } from '@pulp-ui/sdk/core/models/login/login-response.zod';
 import { loginUpdateResponseUsernameMax } from '@pulp-ui/sdk/core/models/login/login-update-response.zod';
 import { z } from 'zod';
@@ -42,11 +43,28 @@ const loginResponseCodec = z.codec(loginResponseRequired, loginDomainSchema, {
 const credentialsSchema = z.object({
   username: z
     .string()
+    .min(1, {
+      error: () =>
+        t({
+          id: 'credentials.schema.username.min',
+          message: 'Username is required',
+        }),
+    })
     .refine((value) => !value.includes(':'), {
-      error: 'username must not contain a colon.',
+      error: () =>
+        t({
+          id: 'credentials.schema.username.colon',
+          message: 'Username must not contain a colon.',
+        }),
     })
     .max(loginUpdateResponseUsernameMax),
-  password: z.string(),
+  password: z.string().min(1, {
+    error: () =>
+      t({
+        id: 'credentials.schema.password.min',
+        message: 'Password is required',
+      }),
+  }),
 });
 
 type Credentials = z.infer<typeof credentialsSchema>;
@@ -67,5 +85,5 @@ const credentialsCodec = z.codec(z.string(), credentialsSchema, {
   },
 });
 
-export { loginResponseCodec, credentialsCodec };
+export { loginResponseCodec, credentialsCodec, credentialsSchema };
 export type { Login, Credentials };
