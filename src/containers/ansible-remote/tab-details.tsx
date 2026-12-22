@@ -1,19 +1,12 @@
 import { t } from '@lingui/core/macro';
 import { type AnsibleRemoteType } from 'src/api';
-import {
-  CopyURL,
-  Details,
-  LazyRepositories,
-  PulpCodeBlock,
-} from 'src/components';
+import { CopyURL, Details, LazyRepositories } from 'src/components';
+import { MaybeCode } from 'src/components/maybe-code';
 
 interface TabProps {
   item: AnsibleRemoteType;
   actionContext: object;
 }
-
-const MaybeCode = ({ code, filename }: { code: string; filename: string }) =>
-  code ? <PulpCodeBlock code={code} filename={filename} /> : <>{t`None`}</>;
 
 export const DetailsTab = ({ item }: TabProps) => (
   <Details

@@ -62,6 +62,12 @@ import {
   UserList,
   UserProfile,
 } from 'src/containers';
+import RPMRemoteDetail from 'src/containers/rpm-remote/detail';
+import RPMRemoteEdit from 'src/containers/rpm-remote/edit';
+import RPMRemoteList from 'src/containers/rpm-remote/list';
+import RPMRepositoryDetail from 'src/containers/rpm-repository/detail';
+import RPMRepositoryEdit from 'src/containers/rpm-repository/edit';
+import RPMRepositoryList from 'src/containers/rpm-repository/list';
 import { Paths, formatPath } from 'src/paths';
 import { config } from 'src/ui-config';
 import { loginURL } from 'src/utilities';
@@ -343,6 +349,30 @@ const routes: IRouteConfig[] = [
     component: RPMPackageList,
     path: Paths.rpm.package.list,
     beta: true,
+  },
+  {
+    component: RPMRepositoryList,
+    path: Paths.rpm.repository.list,
+  },
+  {
+    component: RPMRepositoryEdit,
+    path: Paths.rpm.repository.edit,
+  },
+  {
+    component: RPMRepositoryDetail,
+    path: Paths.rpm.repository.detail,
+  },
+  {
+    component: RPMRemoteDetail,
+    path: Paths.rpm.remote.detail,
+  },
+  {
+    component: RPMRemoteEdit,
+    path: Paths.rpm.remote.edit,
+  },
+  {
+    component: RPMRemoteList,
+    path: Paths.rpm.remote.list,
   },
 ];
 
