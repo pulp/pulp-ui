@@ -12,7 +12,6 @@ const supportedPlugins = [
   'rpm',
   'maven',
   'npm',
-  'ostree',
 ];
 
 interface RemoteVersion {

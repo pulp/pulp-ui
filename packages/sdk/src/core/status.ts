@@ -5,6 +5,7 @@
  * Fetch, Upload, Organize, and Distribute Software Packages
  * OpenAPI spec version: v3
  */
+import { getApiBasePath } from '../config.ts';
 import { pulpFetch } from '../mutator/pulp-fetch.ts';
 import type { StatusReadParams } from './models/status/status-read-params.zod.ts';
 import type { StatusResponse } from './models/status/status-response.zod.ts';
@@ -26,8 +27,8 @@ export const getStatusReadUrl = (params?: StatusReadParams) => {
   const stringifiedParams = normalizedParams.toString();
 
   return stringifiedParams.length > 0
-    ? `/pulp/api/v3/status/?${stringifiedParams}`
-    : `/pulp/api/v3/status/`;
+    ? `${getApiBasePath()}/status/?${stringifiedParams}`
+    : `${getApiBasePath()}/status/`;
 };
 
 /**
