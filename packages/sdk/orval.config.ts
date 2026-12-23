@@ -25,9 +25,7 @@ export default defineConfig({
       clean: true,
       baseUrl: {
         runtime: 'getApiBasePath()',
-        imports: [
-          { name: 'getApiBasePath', importPath: '../config.ts' },
-        ],
+        imports: [{ name: 'getApiBasePath', importPath: '../config.ts' }],
       },
       override: {
         mutator: {
