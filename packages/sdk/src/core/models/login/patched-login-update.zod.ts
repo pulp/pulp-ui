@@ -7,7 +7,12 @@
  */
 import * as zod from 'zod';
 
+export const patchedLoginUpdateUsernameMin = 1;
 export const patchedLoginUpdateUsernameMax = 150;
+
+export const patchedLoginUpdateOldPasswordMin = 1;
+
+export const patchedLoginUpdateNewPasswordMin = 1;
 
 export const patchedLoginUpdateFirstNameMax = 150;
 
@@ -16,12 +21,20 @@ export const patchedLoginUpdateLastNameMax = 150;
 export const PatchedLoginUpdate = zod.object({
   username: zod
     .string()
-    .min(1)
+    .min(patchedLoginUpdateUsernameMin)
     .max(patchedLoginUpdateUsernameMax)
     .optional()
     .describe('150 characters or fewer. Letters, digits and @/./+/-/_ only.'),
-  old_password: zod.string().min(1).optional().describe('Old password'),
-  new_password: zod.string().min(1).optional().describe('New password'),
+  old_password: zod
+    .string()
+    .min(patchedLoginUpdateOldPasswordMin)
+    .optional()
+    .describe('Old password'),
+  new_password: zod
+    .string()
+    .min(patchedLoginUpdateNewPasswordMin)
+    .optional()
+    .describe('New password'),
   first_name: zod
     .string()
     .max(patchedLoginUpdateFirstNameMax)

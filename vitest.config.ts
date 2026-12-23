@@ -1,6 +1,15 @@
+import { lingui } from '@lingui/vite-plugin';
+import { resolve } from 'node:path';
 import { configDefaults, defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      src: resolve(__dirname, './src'),
+      static: resolve(__dirname, './static'),
+    },
+  },
+  plugins: [lingui({ macroTransform: true })],
   test: {
     environment: 'happy-dom',
     tags: [

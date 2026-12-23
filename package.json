@@ -34,6 +34,7 @@
     "@eslint/js": "^10.0.1",
     "@lingui/babel-plugin-lingui-macro": "^6.13.0",
     "@lingui/cli": "^6.13.0",
+    "@lingui/vite-plugin": "6.13.0",
     "@ls-lint/ls-lint": "^2.3.1",
     "@storybook/addon-webpack5-compiler-swc": "4.0.3",
     "@storybook/react-webpack5": "10.5.10",
@@ -41,6 +42,7 @@
     "@testing-library/react": "16.3.3",
     "@trivago/prettier-plugin-sort-imports": "^6.0.0",
     "@types/react": "^18.3.2",
+    "@types/react-dom": "18.3.2",
     "@vitest/coverage-v8": "5.0.1",
     "@vitest/mocker": "5.0.5",
     "ajv": "8.20.0",
@@ -89,7 +91,11 @@
     "webpack-dev-middleware": "8.3.0",
     "fork-ts-checker-webpack-plugin": {
       "minimatch": "11.0.12"
-    }
+    },
+    "semver@5.7.2": "5.7.3",
+    "semver@6.3.1": "6.3.2",
+    "semver@7.6.2": "7.8.6",
+    "semver@7.8.5": "7.8.6"
   },
   "scripts": {
     "prepare": "npm run build -w @pulp-ui/sdk",
@@ -121,7 +127,7 @@
     "prettier": "prettier --write .",
     "prettier:check": "prettier -l .",
     "sort-exports": "perl -i -pe 's/^export/import/' src/**/index.ts ; npm run prettier ; perl -i -pe 's/^import/export/' src/**/index.ts",
-    "start": "NODE_ENV=development webpack serve --config config/start.config.js",
+    "start": "webpack serve --config config/start.config.js",
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build",
     "test": "vitest run",
