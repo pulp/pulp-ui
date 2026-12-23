@@ -1,4 +1,5 @@
 import { defineConfig } from 'orval';
+import { stripGeneratedPrefix } from './src/transformer/strip-generated-prefix';
 
 const targetUrl = 'http://localhost:8080/pulp/api/v3/docs/api.json?pk_path=1';
 
@@ -10,6 +11,9 @@ export default defineConfig({
         mode: 'include',
         tags: ['Status', 'Login'],
       },
+      override: {
+        transformer: stripGeneratedPrefix,
+      },
     },
     output: {
       client: 'fetch',
@@ -19,6 +23,12 @@ export default defineConfig({
       schemas: { path: './src/core/models', splitByTags: true, type: 'zod' },
       indexFiles: false,
       clean: true,
+      baseUrl: {
+        runtime: 'getApiBasePath()',
+        imports: [
+          { name: 'getApiBasePath', importPath: '../config.ts' },
+        ],
+      },
       override: {
         mutator: {
           path: './src/mutator/pulp-fetch.ts',
