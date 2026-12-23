@@ -17,3 +17,28 @@ reason = "css-what 6.2.2 via css-select@4: Fixed in version 8.1.0 but currently 
 id = "CVE-2026-144291"
 ignoreUntil = 2027-03-31
 reason = "glob 7.2.3 via rimraf v2/v3 and globby v6: Fixed in version 14 but is currently not accepted in these packages."
+
+[[IgnoredVulns]]
+id = "CVE-2026-145165"
+ignoreUntil = 2027-03-31
+reason = "domutils 2.8.0 via css-select@4 and htmlparser2@6: Fixed in version 4.0.2 but is currently missing in css-select."
+
+[[IgnoredVulns]]
+id = "CVE-2026-145166"
+ignoreUntil = 2027-03-31
+reason = "domutils 2.8.0 via css-select@4 and htmlparser2@6: Fixed in version 4.0.2 but is currently missing in css-select."
+
+[[IgnoredVulns]]
+id = "CVE-2026-145164"
+ignoreUntil = 2027-03-31
+reason = "domutils 2.8.0 via css-select@4 and htmlparser2@6: Fixed in version 4.0.2 but is currently missing in css-select."
+
+[[IgnoredVulns]]
+id = "CVE-2026-145167"
+ignoreUntil = 2027-03-31
+reason = "domutils 2.8.0 via css-select@4 and htmlparser2@6: Fixed in version 4.0.2 but is currently missing in css-select."
+
+[[IgnoredVulns]]
+id = "CVE-2026-145158"
+ignoreUntil = 2027-03-31
+reason = "domutils 2.8.0 via css-select@4 and htmlparser2@6: Fixed in version 4.0.2 but is currently missing in css-select."
