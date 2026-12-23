@@ -1,6 +1,6 @@
 {
   "name": "@pulp-ui/sdk",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "license": "Apache-2.0",
   "author": "Pulp",
   "contributors": [
@@ -27,6 +27,10 @@
     "./core/*": {
       "types": "./dist/core/*.d.ts",
       "default": "./dist/core/*.js"
+    },
+    "./config": {
+      "types": "./dist/config.d.ts",
+      "default": "./dist/config.js"
     }
   }
 }
