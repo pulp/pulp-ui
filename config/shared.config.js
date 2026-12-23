@@ -18,7 +18,7 @@ const buildInfo = {
   hash:
     process.env.PULP_UI_COMMIT ||
     execSync('git rev-parse HEAD', { encoding: 'utf-8' }).trim(),
-  date: execSync('date -I', { encoding: 'utf-8' }).trim(),
+  date: new Date().toISOString().slice(0, 10),
   version: require('../package.json').version,
 };
 
@@ -88,7 +88,7 @@ module.exports = (inputConfigs) => {
     module: {
       rules: [
         {
-          test: /src\/.*\.(js|jsx|ts|tsx)$/,
+          test: /[\\/]src[\\/].*\.(js|jsx|ts|tsx)$/,
           use: [{ loader: 'source-map-loader' }, { loader: 'babel-loader' }],
         },
         {
