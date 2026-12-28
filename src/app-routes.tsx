@@ -62,6 +62,13 @@ import {
   UserList,
   UserProfile,
 } from 'src/containers';
+import PythonRemoteDetail from 'src/containers/python-remote/detail';
+import PythonRemoteEdit from 'src/containers/python-remote/edit';
+import PythonRemoteList from 'src/containers/python-remote/list';
+import PythonRepositoryDetail from 'src/containers/python-repository/detail';
+import PythonRepositoryEdit from 'src/containers/python-repository/edit';
+import PythonRepositoryList from 'src/containers/python-repository/list';
+import PythonPackageList from 'src/containers/python/package-list';
 import RPMRemoteDetail from 'src/containers/rpm-remote/detail';
 import RPMRemoteEdit from 'src/containers/rpm-remote/edit';
 import RPMRemoteList from 'src/containers/rpm-remote/list';
@@ -344,6 +351,34 @@ const routes: IRouteConfig[] = [
     component: AboutProject,
     path: Paths.meta.about,
     noAuth: true,
+  },
+  {
+    component: PythonPackageList,
+    path: Paths.python.package.list,
+  },
+  {
+    component: PythonRemoteDetail,
+    path: Paths.python.remote.detail,
+  },
+  {
+    component: PythonRemoteEdit,
+    path: Paths.python.remote.edit,
+  },
+  {
+    component: PythonRemoteList,
+    path: Paths.python.remote.list,
+  },
+  {
+    component: PythonRepositoryDetail,
+    path: Paths.python.repository.detail,
+  },
+  {
+    component: PythonRepositoryEdit,
+    path: Paths.python.repository.edit,
+  },
+  {
+    component: PythonRepositoryList,
+    path: Paths.python.repository.list,
   },
   {
     component: RPMPackageList,
