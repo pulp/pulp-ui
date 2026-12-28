@@ -100,4 +100,30 @@ describe('Component: LoadConfig', { tags: ['component'] }, () => {
 
     expect(await screen.findByTestId('router-provider')).toBeTruthy();
   });
+
+  it('redirects to the UI base path when navigating outside of it', async () => {
+    window.history.pushState(null, '', '/other/path');
+    vi.mocked(loadConfig).mockResolvedValueOnce(validConfig);
+
+    render(<LoadConfig />);
+
+    await vi.waitFor(() =>
+      expect(window.location.pathname).toStrictEqual(validConfig.UI_BASE_PATH),
+    );
+  });
+
+  it('strips lang and pseudolocalization query params once on the UI base path', async () => {
+    window.history.pushState(
+      null,
+      '',
+      '/ui/?lang=es&pseudolocalization=1&foo=bar',
+    );
+    vi.mocked(loadConfig).mockResolvedValueOnce(validConfig);
+
+    render(<LoadConfig />);
+
+    await vi.waitFor(() =>
+      expect(window.location.search).toStrictEqual('?foo=bar'),
+    );
+  });
 });

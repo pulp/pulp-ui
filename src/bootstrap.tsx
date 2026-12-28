@@ -1,7 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { Button } from '@patternfly/react-core';
 import { setApiBasePath } from '@pulp-ui/sdk/config';
-import { type FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 import { RouterProvider, createBrowserRouter } from 'react-router';
 import { dataRoutes } from './app-routes';
 import { LoadingSpinner } from './components/loading-spinner';
@@ -37,6 +37,18 @@ function redirect(UI_BASE_PATH: string): void {
   stripLocaleQueryParams();
 }
 
+const AppRouter: FC<{ config: PulpUiConfig }> = ({ config }) => {
+  const router = useMemo(
+    () =>
+      createBrowserRouter(dataRoutes, {
+        basename: config.UI_BASE_PATH,
+      }),
+    [config.UI_BASE_PATH],
+  );
+
+  return <RouterProvider router={router} />;
+};
+
 const LoadConfig: FC = () => {
   const [config, setConfig] = useState<PulpUiConfig | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -46,9 +58,9 @@ const LoadConfig: FC = () => {
     loadConfig()
       .then((resolvedConfig) => {
         redirect(resolvedConfig.UI_BASE_PATH);
+        setApiBasePath(resolvedConfig.API_BASE_PATH);
         setLoading(false);
         setConfig(resolvedConfig);
-        setApiBasePath(resolvedConfig.API_BASE_PATH);
       })
       .catch((error: unknown) => {
         setLoading(false);
@@ -69,8 +81,8 @@ const LoadConfig: FC = () => {
   const onFallback = (): void => {
     const fallbackConfig = configFallback();
     redirect(fallbackConfig.UI_BASE_PATH);
-    setConfig(fallbackConfig);
     setApiBasePath(fallbackConfig.API_BASE_PATH);
+    setConfig(fallbackConfig);
     setError(null);
   };
 
@@ -95,13 +107,7 @@ const LoadConfig: FC = () => {
     );
   }
 
-  return (
-    <RouterProvider
-      router={createBrowserRouter(dataRoutes, {
-        basename: config.UI_BASE_PATH,
-      })}
-    />
-  );
+  return <AppRouter config={config} />;
 };
 
 export { LoadConfig };
