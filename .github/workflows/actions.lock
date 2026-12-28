@@ -25,8 +25,8 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'github/codeql-action@v4.39.6'
-        - 'google/osv-scanner-action@v2.7.1'
+        - 'github/codeql-action@v4.39.7'
+        - 'google/osv-scanner-action@v2.8.0'
     '.github/workflows/_test.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
@@ -41,19 +41,19 @@ workflows:
     '.github/workflows/main.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
-        - 'github/codeql-action@v4.39.6'
+        - 'github/codeql-action@v4.39.7'
     '.github/workflows/pull-request.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/sarif-upload.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
         - 'actions/setup-node@v7.2.0'
-        - 'github/codeql-action@v4.39.6'
+        - 'github/codeql-action@v4.39.7'
     '.github/workflows/schedule.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
         - 'actions/stale@v11.0.0'
-        - 'github/codeql-action@v4.39.6'
+        - 'github/codeql-action@v4.39.7'
 dependencies:
     'actions/cache@v6.1.0':
         ref: 'v6.1.0'
@@ -100,13 +100,13 @@ dependencies:
         commit: 'sha1-36300bab3f61b84e19f32b6bd26b7897f3c7e951'
         owner_id: 115962839
         repo_id: 846733598
-    'github/codeql-action@v4.39.6':
-        ref: 'v4.39.6'
-        commit: 'sha1-819595899d1cfe1cc8699600736abce75d59edb3'
+    'github/codeql-action@v4.39.7':
+        ref: 'v4.39.7'
+        commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         owner_id: 9919
         repo_id: 259445878
-    'google/osv-scanner-action@v2.7.1':
-        ref: 'v2.7.1'
-        commit: 'sha1-32d3cd482bdadfb38b186c0ad1b031902d55d932'
+    'google/osv-scanner-action@v2.8.0':
+        ref: 'v2.8.0'
+        commit: 'sha1-a2b667c3c1f146327c5e3ec33cc24173895ae77e'
         owner_id: 1342004
         repo_id: 736073144
