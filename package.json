@@ -73,7 +73,7 @@
     "stylelint": "^16.26.1",
     "stylelint-config-recommended-scss": "^16.0.2",
     "stylelint-scss": "^7.5.0",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "typescript-eslint": "^8.76.0",
     "url-join": "^5.0.0",
     "vite": "8.4.2",
