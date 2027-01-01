@@ -1,20 +1,44 @@
 import { msg, t } from '@lingui/core/macro';
 import { Label } from '@patternfly/react-core';
 import { Td, Tr } from '@patternfly/react-table';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { DateComponent, ListPage, ShaLabel } from 'src/components';
+import { DateComponent, ListPage, ShaLabel, Spinner } from 'src/components';
 import { FileLink } from 'src/components/file-link';
 import { Paths, formatPath } from 'src/paths';
+import { handleHttpError } from 'src/utilities/fail-alerts';
 import { type OlderVersion } from './older-versions';
-import { queryFiles } from './query-files';
+import { queryFiles, queryOlderVersions } from './query-files';
 import { type FileRow } from './sort-files';
-
-type FileListRow = FileRow & { older?: OlderVersion[] };
 
 // Older files are only downloaded from the page of a version that has them, so
 // that nobody takes one for the latest by mistake
-const OlderVersions = ({ versions }: { versions?: OlderVersion[] }) =>
-  versions?.length ? (
+const OlderVersions = ({
+  addAlert,
+  contentHref,
+}: {
+  addAlert: (alert) => void;
+  contentHref: string;
+}) => {
+  const [versions, setVersions] = useState<OlderVersion[]>(null);
+
+  useEffect(() => {
+    queryOlderVersions(contentHref)
+      .then(setVersions)
+      .catch(
+        handleHttpError(
+          t`Failed to find the versions with this file.`,
+          () => setVersions([]),
+          addAlert,
+        ),
+      );
+  }, [contentHref]);
+
+  if (!versions) {
+    return <Spinner size='sm' />;
+  }
+
+  return versions.length ? (
     <>
       {versions.map(({ name, number }) => (
         <div key={name}>
@@ -33,8 +57,9 @@ const OlderVersions = ({ versions }: { versions?: OlderVersion[] }) =>
   ) : (
     <>{t`None`}</>
   );
+};
 
-const FileContentList = ListPage<FileListRow>({
+const FileContentList = ListPage<FileRow>({
   defaultPageSize: 10,
   defaultSort: 'relative_path',
   displayName: 'FileContentList',
@@ -46,10 +71,9 @@ const FileContentList = ListPage<FileListRow>({
   noDataDescription: msg`Files will appear once a file is uploaded to a repository or a repository is synced.`,
   noDataTitle: msg`No files yet`,
   query: queryFiles,
-  renderTableRow(item: FileListRow, index: number, { addAlert }) {
+  renderTableRow(item: FileRow, index: number, { addAlert }) {
     const {
       baseUrl,
-      older,
       pulp_created,
       pulp_href,
       relative_path,
@@ -89,7 +113,7 @@ const FileContentList = ListPage<FileListRow>({
               {repositoryName}
             </Link>
           ) : (
-            <OlderVersions versions={older} />
+            <OlderVersions addAlert={addAlert} contentHref={pulp_href} />
           )}
         </Td>
         <Td>

@@ -70,9 +70,7 @@ export async function queryFiles({
   params: { page = 1, page_size = 10, sort, ...filters },
 }: {
   params?: { page?: number; page_size?: number; sort?: string };
-}): Promise<{
-  data: { count: number; results: (FileRow & { older?: OlderVersion[] })[] };
-}> {
+}): Promise<{ data: { count: number; results: FileRow[] } }> {
   const key = JSON.stringify(filters);
   let data = loaded?.data;
 
@@ -83,29 +81,26 @@ export async function queryFiles({
 
   const rows = sortFiles({ ...data, sort });
 
-  // only files that aren't in any latest version need their versions looked up
-  const results = await Promise.all(
-    rows.slice((page - 1) * page_size, page * page_size).map(async (row) =>
-      row.repositoryName
-        ? row
-        : {
-            ...row,
-            older: olderVersions(
-              await listAll(GenericRepositoryVersionAPI, {
-                content: row.pulp_href,
-                fields: 'pulp_href,number,repository',
-                sort: '-pulp_created',
-              }),
-              data.repositories,
-            ),
-          },
-    ),
-  );
-
   return {
     data: {
       count: rows.length,
-      results,
+      results: rows.slice((page - 1) * page_size, page * page_size),
     },
   };
+}
+
+// For a file on the loaded list, the newest version with it in each repository
+export async function queryOlderVersions(
+  contentHref: string,
+): Promise<OlderVersion[]> {
+  const { repositories } = loaded.data;
+
+  return olderVersions(
+    await listAll(GenericRepositoryVersionAPI, {
+      content: contentHref,
+      fields: 'pulp_href,number,repository',
+      sort: '-pulp_created',
+    }),
+    repositories,
+  );
 }
