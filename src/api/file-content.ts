@@ -1,5 +1,12 @@
 import { PulpAPI } from './pulp';
 
+interface FileContentType {
+  pulp_href: string;
+  pulp_created: string;
+  relative_path: string;
+  sha256: string;
+}
+
 const base = new PulpAPI();
 
 export const FileContentAPI = {
@@ -9,3 +16,5 @@ export const FileContentAPI = {
 
   list: (params?) => base.list(`content/file/files/`, params),
 };
+
+export type { FileContentType };

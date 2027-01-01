@@ -12,6 +12,7 @@ import {
 } from 'src/components';
 import { Paths, formatPath } from 'src/paths';
 import { parsePulpIDFromURL } from 'src/utilities';
+import { FileList } from './file-list';
 
 interface TabProps {
   item;
@@ -170,36 +171,45 @@ export const RepositoryVersionsTab = ({
 
   return state.params.repositoryVersion ? (
     version ? (
-      <Details
-        fields={[
-          { label: t`Version number`, value: version.number },
-          {
-            label: t`Created date`,
-            value: <DateComponent date={version.pulp_created} />,
-          },
-          {
-            label: t`Content added`,
-            value: <ContentSummary data={version.content_summary?.added} />,
-          },
-          {
-            label: t`Content removed`,
-            value: <ContentSummary data={version.content_summary?.removed} />,
-          },
-          {
-            label: t`Current content`,
-            value: <ContentSummary data={version.content_summary?.present} />,
-          },
-          {
-            label: t`Base version`,
-            value: (
-              <BaseVersion
-                repositoryName={repositoryName}
-                data={version.base_version}
-              />
-            ),
-          },
-        ]}
-      />
+      <>
+        <Details
+          fields={[
+            { label: t`Version number`, value: version.number },
+            {
+              label: t`Created date`,
+              value: <DateComponent date={version.pulp_created} />,
+            },
+            {
+              label: t`Content added`,
+              value: <ContentSummary data={version.content_summary?.added} />,
+            },
+            {
+              label: t`Content removed`,
+              value: <ContentSummary data={version.content_summary?.removed} />,
+            },
+            {
+              label: t`Current content`,
+              value: <ContentSummary data={version.content_summary?.present} />,
+            },
+            {
+              label: t`Base version`,
+              value: (
+                <BaseVersion
+                  repositoryName={repositoryName}
+                  data={version.base_version}
+                />
+              ),
+            },
+          ]}
+        />
+        <br />
+        <FileList
+          actionContext={{ addAlert, hasPermission }}
+          // remount when following the base version link
+          key={version.pulp_href}
+          versionHref={version.pulp_href}
+        />
+      </>
     ) : (
       <Spinner size='md' />
     )

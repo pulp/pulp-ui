@@ -14,6 +14,7 @@ const initialRepository: FileRepositoryType = {
   retain_repo_versions: 1,
   pulp_labels: {},
   remote: null,
+  autopublish: true,
 };
 
 const FileRepositoryEdit = Page<FileRepositoryType>({

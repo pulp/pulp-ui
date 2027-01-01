@@ -3,6 +3,7 @@ import { FileDistributionAPI } from '../api/file-distribution';
 import { FileRepositoryAPI } from '../api/file-repository';
 import { DeleteRepositoryModal } from '../components/delete-repository-modal';
 import { handleHttpError } from '../utilities/fail-alerts';
+import { FILE_VERSION_LABEL } from '../utilities/file-version-url';
 import { parsePulpIDFromURL } from '../utilities/parse-pulp-id';
 import { taskAlert } from '../utilities/task-alert';
 import { waitForTaskUrl } from '../utilities/wait-for-task';
@@ -42,12 +43,16 @@ async function deleteRepository(
   { addAlert, setState, listQuery },
 ) {
   // TODO: handle more pages
-  const distributionsToDelete = await FileDistributionAPI.list({
-    repository: pulp_href,
-    page: 1,
-    page_size: 100,
-  })
-    .then(({ data: { results } }) => results || [])
+  const distributionsToDelete = await Promise.all(
+    [
+      { repository: pulp_href },
+      // created to download files from older versions
+      { pulp_label_select: `${FILE_VERSION_LABEL}=${pulpId}` },
+    ].map((filter) =>
+      FileDistributionAPI.list({ ...filter, page: 1, page_size: 100 }),
+    ),
+  )
+    .then((lists) => lists.flatMap(({ data: { results } }) => results || []))
     .catch((e) => {
       handleHttpError(
         t`Failed to list distributions, removing only the repository.`,

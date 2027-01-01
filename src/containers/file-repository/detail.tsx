@@ -5,6 +5,7 @@ import {
   fileRepositoryEditAction,
   fileRepositorySyncAction,
 } from 'src/actions';
+import { fileRepositoryUploadAction } from 'src/actions/file-repository-upload';
 import {
   FileRemoteAPI,
   type FileRemoteType,
@@ -21,6 +22,7 @@ import {
 } from 'src/utilities';
 import { DetailsTab } from './tab-details';
 import { DistributionsTab } from './tab-distributions';
+import { FilesTab } from './tab-files';
 import { RepositoryVersionsTab } from './tab-repository-versions';
 
 const FileRepositoryDetail = PageWithTabs<
@@ -46,6 +48,7 @@ const FileRepositoryDetail = PageWithTabs<
   displayName: 'FileRepositoryDetail',
   errorTitle: msg`Repository could not be displayed.`,
   headerActions: [
+    fileRepositoryUploadAction,
     fileRepositoryEditAction,
     fileRepositorySyncAction,
     fileRepositoryDeleteAction,
@@ -93,6 +96,7 @@ const FileRepositoryDetail = PageWithTabs<
   renderTab: (tab, item, actionContext) =>
     ({
       details: <DetailsTab item={item} actionContext={actionContext} />,
+      files: <FilesTab item={item} actionContext={actionContext} />,
       'repository-versions': (
         <RepositoryVersionsTab item={item} actionContext={actionContext} />
       ),
@@ -108,6 +112,15 @@ const FileRepositoryDetail = PageWithTabs<
         Paths.file.repository.detail,
         { name },
         { tab: 'details' },
+      ),
+    },
+    {
+      active: tab === 'files',
+      title: t`Files`,
+      link: formatPath(
+        Paths.file.repository.detail,
+        { name },
+        { tab: 'files' },
       ),
     },
     {

@@ -76,7 +76,16 @@ describe('UI smoke tests', () => {
     cy.ui('file/repositories');
     cy.assertTitle('Repositories');
 
-    // TODO
+    // uploaded files are only served once published
+    cy.contains('button', 'Add repository').click();
+    cy.get('#autopublish');
+  });
+
+  it('Files', () => {
+    cy.ui('file/files');
+    cy.assertTitle('Files');
+
+    cy.contains('No files yet');
   });
 
   it('File remotes', () => {
