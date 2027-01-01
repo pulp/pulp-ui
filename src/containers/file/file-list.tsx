@@ -1,14 +1,19 @@
 import { msg, t } from '@lingui/core/macro';
+import { Label } from '@patternfly/react-core';
 import { Td, Tr } from '@patternfly/react-table';
-import { FileContentAPI, type FileContentType } from 'src/api/file-content';
+import { Link } from 'react-router';
 import {
   DateComponent,
   LazyRepositories,
   ListPage,
   ShaLabel,
 } from 'src/components';
+import { FileLink } from 'src/components/file-link';
+import { Paths, formatPath } from 'src/paths';
+import { queryFiles } from './query-files';
+import { type FileRow } from './sort-files';
 
-const FileContentList = ListPage<FileContentType>({
+const FileContentList = ListPage<FileRow>({
   defaultPageSize: 10,
   defaultSort: 'relative_path',
   displayName: 'FileContentList',
@@ -19,41 +24,61 @@ const FileContentList = ListPage<FileContentType>({
   ],
   noDataDescription: msg`Files will appear once a file is uploaded to a repository or a repository is synced.`,
   noDataTitle: msg`No files yet`,
-  query: ({ params }) =>
-    FileContentAPI.list({
-      fields: 'pulp_href,pulp_created,relative_path,sha256',
-      ...params,
-    }),
-  renderTableRow(item: FileContentType, index: number) {
-    const { pulp_created, pulp_href, relative_path, sha256 } = item;
+  query: queryFiles,
+  renderTableRow(item: FileRow, index: number) {
+    const {
+      baseUrl,
+      pulp_created,
+      pulp_href,
+      relative_path,
+      repositoryName,
+      sha256,
+    } = item;
 
     return (
       <Tr key={index}>
-        <Td>{relative_path}</Td>
+        <Td>
+          <FileLink baseUrl={baseUrl} relativePath={relative_path} />
+        </Td>
+        <Td>
+          {repositoryName ? (
+            <Label color='green'>{t`Latest`}</Label>
+          ) : (
+            <Label>{t`Not latest`}</Label>
+          )}
+        </Td>
+        <Td>
+          {repositoryName ? (
+            <Link
+              to={formatPath(Paths.file.repository.detail, {
+                name: repositoryName,
+              })}
+            >
+              {repositoryName}
+            </Link>
+          ) : (
+            <LazyRepositories
+              content_href={pulp_href}
+              emptyText={t`None`}
+              plugin='file'
+            />
+          )}
+        </Td>
         <Td>
           <ShaLabel digest={`sha256:${sha256}`} />
         </Td>
         <Td>
           <DateComponent date={pulp_created} />
         </Td>
-        <Td>
-          {/* replaced and removed files are still listed, so only name the
-              repositories that currently have the file */}
-          <LazyRepositories
-            content_href={pulp_href}
-            emptyText={t`Not in any latest version`}
-            latestOnly
-            plugin='file'
-          />
-        </Td>
       </Tr>
     );
   },
   sortHeaders: [
     { title: msg`Path`, type: 'alpha', id: 'relative_path' },
+    { title: msg`Status`, type: 'none', id: 'status' },
+    { title: msg`Repository`, type: 'none', id: 'repository' },
     { title: msg`Checksum`, type: 'none', id: 'sha256' },
     { title: msg`Created`, type: 'numeric', id: 'pulp_created' },
-    { title: msg`Repository`, type: 'none', id: 'repository' },
   ],
   title: msg`Files`,
 });

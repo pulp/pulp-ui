@@ -9,6 +9,7 @@ import {
   ListItemActions,
   ShaLabel,
 } from 'src/components';
+import { FileLink } from 'src/components/file-link';
 
 interface IProps {
   actionContext: {
@@ -21,11 +22,6 @@ interface IProps {
   listItemActions?: ActionType[];
   versionHref?: string;
 }
-
-// relative_path may contain folders, so encode everything but the slashes
-const fileUrl = (baseUrl: string, relativePath: string) =>
-  baseUrl.replace(/\/?$/, '/') +
-  relativePath.split('/').map(encodeURIComponent).join('/');
 
 // Files in one repository version
 export const FileList = ({
@@ -56,11 +52,7 @@ export const FileList = ({
     return (
       <Tr key={index}>
         <Td>
-          {baseUrl ? (
-            <a href={fileUrl(baseUrl, relative_path)}>{relative_path}</a>
-          ) : (
-            relative_path
-          )}
+          <FileLink baseUrl={baseUrl} relativePath={relative_path} />
         </Td>
         <Td>
           <ShaLabel digest={`sha256:${sha256}`} />
