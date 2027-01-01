@@ -54,7 +54,7 @@ export function repositoryDistro(
     }
 
     const resource = parsePulpResource(repository.pulp_href);
-    const api = ModelToApi[resource.model];
+    const api = distributionAPI || ModelToApi[resource.model];
     distribution = await api.list(params).then(firstResult);
     if (!distribution) {
       return Promise.reject(

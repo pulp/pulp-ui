@@ -17,7 +17,7 @@ interface IProps {
     hasPermission: (name: string) => boolean;
     refresh?: () => void;
   };
-  // where the files can be downloaded from, if anywhere
+  // where this version is already served from, if anywhere
   baseUrl?: string;
   listItemActions?: ActionType[];
   versionHref?: string;
@@ -47,12 +47,18 @@ export const FileList = ({
     actionContext,
     listItemActions,
   ) => {
-    const { pulp_created, relative_path, sha256 } = item;
+    const { pulp_created, pulp_href, relative_path, sha256 } = item;
 
     return (
-      <Tr key={index}>
+      <Tr key={pulp_href}>
         <Td>
-          <FileLink baseUrl={baseUrl} relativePath={relative_path} />
+          <FileLink
+            addAlert={addAlert}
+            baseUrl={baseUrl}
+            contentHref={pulp_href}
+            relativePath={relative_path}
+            versionHref={versionHref}
+          />
         </Td>
         <Td>
           <ShaLabel digest={`sha256:${sha256}`} />

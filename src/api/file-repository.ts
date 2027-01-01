@@ -32,6 +32,8 @@ export const FileRepositoryAPI = {
 
   delete: (id) => base.http.delete(`repositories/file/file/${id}/`),
 
+  get: (id: string) => base.http.get(`repositories/file/file/${id}/`),
+
   list: (params?) => base.list(`repositories/file/file/`, params),
 
   listVersions: (id: string, params?) =>

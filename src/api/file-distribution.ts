@@ -19,6 +19,8 @@ export const FileDistributionAPI = {
   delete: (id) => base.http.delete(`distributions/file/file/${id}/`),
 
   list: (params?) => base.list(`distributions/file/file/`, params),
+
+  patch: (id, data) => base.http.patch(`distributions/file/file/${id}/`, data),
 };
 
 export type { FileDistributionType };

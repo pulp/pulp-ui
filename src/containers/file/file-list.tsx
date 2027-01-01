@@ -25,7 +25,7 @@ const FileContentList = ListPage<FileRow>({
   noDataDescription: msg`Files will appear once a file is uploaded to a repository or a repository is synced.`,
   noDataTitle: msg`No files yet`,
   query: queryFiles,
-  renderTableRow(item: FileRow, index: number) {
+  renderTableRow(item: FileRow, index: number, { addAlert }) {
     const {
       baseUrl,
       pulp_created,
@@ -36,9 +36,14 @@ const FileContentList = ListPage<FileRow>({
     } = item;
 
     return (
-      <Tr key={index}>
+      <Tr key={`${pulp_href} ${repositoryName}`}>
         <Td>
-          <FileLink baseUrl={baseUrl} relativePath={relative_path} />
+          <FileLink
+            addAlert={addAlert}
+            baseUrl={baseUrl}
+            contentHref={pulp_href}
+            relativePath={relative_path}
+          />
         </Td>
         <Td>
           {repositoryName ? (
