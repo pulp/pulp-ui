@@ -49,6 +49,10 @@ export const DetailsTab = ({ item }: TabProps) => {
             t`None`
           ),
         },
+        {
+          label: t`Autopublish`,
+          value: item?.autopublish ? t`Enabled` : t`Disabled`,
+        },
       ]}
     />
   );

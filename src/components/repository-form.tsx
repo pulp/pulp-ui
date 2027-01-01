@@ -148,28 +148,26 @@ export const RepositoryForm = ({
         t`Retained number of versions`,
         t`In order to retain all versions, leave this field blank.`,
       )}
-      {plugin === 'rpm' && (
-        <>
-          {numericField(
-            'retain_package_versions',
-            t`Versions kept per package`,
-            t`How many versions of each package to keep; older ones are dropped on sync. Leave blank to keep all versions.`,
-          )}
-          {formGroup(
-            'autopublish',
-            t`Autopublish`,
-            t`Create a publication for every new repository version, so distributions pointing at this repository always serve the latest content.`,
-            <Checkbox
-              id='autopublish'
-              isChecked={!!repository['autopublish']}
-              onChange={(_event, value) =>
-                updateRepository({ ...repository, autopublish: value })
-              }
-              label={t`Publish new versions automatically`}
-            />,
-          )}
-        </>
-      )}
+      {plugin === 'rpm' &&
+        numericField(
+          'retain_package_versions',
+          t`Versions kept per package`,
+          t`How many versions of each package to keep; older ones are dropped on sync. Leave blank to keep all versions.`,
+        )}
+      {['file', 'rpm'].includes(plugin) &&
+        formGroup(
+          'autopublish',
+          t`Autopublish`,
+          t`Create a publication for every new repository version, so distributions pointing at this repository always serve the latest content.`,
+          <Checkbox
+            id='autopublish'
+            isChecked={!!repository['autopublish']}
+            onChange={(_event, value) =>
+              updateRepository({ ...repository, autopublish: value })
+            }
+            label={t`Publish new versions automatically`}
+          />,
+        )}
 
       {formGroup(
         'distributions',
