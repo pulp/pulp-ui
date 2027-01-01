@@ -9,11 +9,14 @@ import { errorMessage, plugin2api } from 'src/utilities';
 export const LazyRepositories = ({
   content_href,
   emptyText,
+  latestOnly = false,
   plugin,
   remote_href,
 }: {
   content_href?: string;
   emptyText?: string;
+  // with content_href, skip repositories that only have it in older versions
+  latestOnly?: boolean;
   plugin: 'ansible' | 'deb' | 'file' | 'rpm';
   remote_href?: string;
 }) => {
@@ -26,7 +29,12 @@ export const LazyRepositories = ({
   const query = (prepend?) => {
     plugin2api(plugin)
       .RepositoryAPI.list({
-        ...(content_href ? { with_content: content_href } : null),
+        ...(content_href
+          ? {
+              [latestOnly ? 'latest_with_content' : 'with_content']:
+                content_href,
+            }
+          : null),
         ...(remote_href ? { remote: remote_href } : null),
         page,
         page_size: 10,

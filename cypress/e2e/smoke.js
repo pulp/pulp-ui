@@ -81,6 +81,13 @@ describe('UI smoke tests', () => {
     cy.get('#autopublish');
   });
 
+  it('Files', () => {
+    cy.ui('file/files');
+    cy.assertTitle('Files');
+
+    cy.contains('No files yet');
+  });
+
   it('File remotes', () => {
     cy.ui('file/remotes');
     cy.assertTitle('Remotes');
