@@ -2,18 +2,39 @@ import { msg, t } from '@lingui/core/macro';
 import { Label } from '@patternfly/react-core';
 import { Td, Tr } from '@patternfly/react-table';
 import { Link } from 'react-router';
-import {
-  DateComponent,
-  LazyRepositories,
-  ListPage,
-  ShaLabel,
-} from 'src/components';
+import { DateComponent, ListPage, ShaLabel } from 'src/components';
 import { FileLink } from 'src/components/file-link';
 import { Paths, formatPath } from 'src/paths';
+import { type OlderVersion } from './older-versions';
 import { queryFiles } from './query-files';
 import { type FileRow } from './sort-files';
 
-const FileContentList = ListPage<FileRow>({
+type FileListRow = FileRow & { older?: OlderVersion[] };
+
+// Older files are only downloaded from the page of a version that has them, so
+// that nobody takes one for the latest by mistake
+const OlderVersions = ({ versions }: { versions?: OlderVersion[] }) =>
+  versions?.length ? (
+    <>
+      {versions.map(({ name, number }) => (
+        <div key={name}>
+          <Link
+            to={formatPath(
+              Paths.file.repository.detail,
+              { name },
+              { repositoryVersion: number, tab: 'repository-versions' },
+            )}
+          >
+            {t`${name} (version ${number})`}
+          </Link>
+        </div>
+      ))}
+    </>
+  ) : (
+    <>{t`None`}</>
+  );
+
+const FileContentList = ListPage<FileListRow>({
   defaultPageSize: 10,
   defaultSort: 'relative_path',
   displayName: 'FileContentList',
@@ -25,25 +46,31 @@ const FileContentList = ListPage<FileRow>({
   noDataDescription: msg`Files will appear once a file is uploaded to a repository or a repository is synced.`,
   noDataTitle: msg`No files yet`,
   query: queryFiles,
-  renderTableRow(item: FileRow, index: number, { addAlert }) {
+  renderTableRow(item: FileListRow, index: number, { addAlert }) {
     const {
       baseUrl,
+      older,
       pulp_created,
       pulp_href,
       relative_path,
       repositoryName,
       sha256,
+      versionHref,
     } = item;
 
     return (
       <Tr key={`${pulp_href} ${repositoryName}`}>
         <Td>
-          <FileLink
-            addAlert={addAlert}
-            baseUrl={baseUrl}
-            contentHref={pulp_href}
-            relativePath={relative_path}
-          />
+          {repositoryName ? (
+            <FileLink
+              addAlert={addAlert}
+              baseUrl={baseUrl}
+              relativePath={relative_path}
+              versionHref={versionHref}
+            />
+          ) : (
+            relative_path
+          )}
         </Td>
         <Td>
           {repositoryName ? (
@@ -62,11 +89,7 @@ const FileContentList = ListPage<FileRow>({
               {repositoryName}
             </Link>
           ) : (
-            <LazyRepositories
-              content_href={pulp_href}
-              emptyText={t`None`}
-              plugin='file'
-            />
+            <OlderVersions versions={older} />
           )}
         </Td>
         <Td>

@@ -10,10 +10,9 @@ interface IProps {
   addAlert: (alert) => void;
   // where this version of the file is already served from, if anywhere
   baseUrl?: string;
-  contentHref: string;
   relativePath: string;
-  // the version to download from, default: the newest one with this file
-  versionHref?: string;
+  // the version to download from
+  versionHref: string;
 }
 
 function startDownload(url: string) {
@@ -29,7 +28,6 @@ function startDownload(url: string) {
 export const FileLink = ({
   addAlert,
   baseUrl,
-  contentHref,
   relativePath,
   versionHref,
 }: IProps) => {
@@ -45,7 +43,7 @@ export const FileLink = ({
 
   const download = () => {
     setLoading(true);
-    fileVersionUrl({ contentHref, relativePath, versionHref })
+    fileVersionUrl({ relativePath, versionHref })
       .then(startDownload)
       .catch(
         handleHttpError(

@@ -7,6 +7,8 @@ export interface FileRow extends FileContentType {
   baseUrl?: string;
   // the repository with this file in its latest version, if any
   repositoryName?: string;
+  // that latest version
+  versionHref?: string;
 }
 
 // The distribution named after the repository, or else the oldest one
@@ -56,7 +58,11 @@ export function sortFiles({
     hrefs.forEach((href) =>
       repositories.set(href, [
         ...(repositories.get(href) || []),
-        { baseUrl, repositoryName: repository.name },
+        {
+          baseUrl,
+          repositoryName: repository.name,
+          versionHref: repository.latest_version_href,
+        },
       ]),
     );
   });

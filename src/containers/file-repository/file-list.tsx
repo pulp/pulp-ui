@@ -55,7 +55,6 @@ export const FileList = ({
           <FileLink
             addAlert={addAlert}
             baseUrl={baseUrl}
-            contentHref={pulp_href}
             relativePath={relative_path}
             versionHref={versionHref}
           />

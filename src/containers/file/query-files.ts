@@ -7,6 +7,8 @@ import {
   FileRepositoryAPI,
   type FileRepositoryType,
 } from 'src/api/file-repository';
+import { GenericRepositoryVersionAPI } from 'src/api/generic-pulp';
+import { type OlderVersion, olderVersions } from './older-versions';
 import { type FileRow, sortFiles } from './sort-files';
 
 const PAGE_SIZE = 1000;
@@ -51,7 +53,7 @@ async function loadFiles(filters) {
       })),
   );
 
-  return { distributions, files, latest };
+  return { distributions, files, latest, repositories };
 }
 
 const MAX_AGE = 60 * 1000;
@@ -68,7 +70,9 @@ export async function queryFiles({
   params: { page = 1, page_size = 10, sort, ...filters },
 }: {
   params?: { page?: number; page_size?: number; sort?: string };
-}): Promise<{ data: { count: number; results: FileRow[] } }> {
+}): Promise<{
+  data: { count: number; results: (FileRow & { older?: OlderVersion[] })[] };
+}> {
   const key = JSON.stringify(filters);
   let data = loaded?.data;
 
@@ -79,10 +83,29 @@ export async function queryFiles({
 
   const rows = sortFiles({ ...data, sort });
 
+  // only files that aren't in any latest version need their versions looked up
+  const results = await Promise.all(
+    rows.slice((page - 1) * page_size, page * page_size).map(async (row) =>
+      row.repositoryName
+        ? row
+        : {
+            ...row,
+            older: olderVersions(
+              await listAll(GenericRepositoryVersionAPI, {
+                content: row.pulp_href,
+                fields: 'pulp_href,number,repository',
+                sort: '-pulp_created',
+              }),
+              data.repositories,
+            ),
+          },
+    ),
+  );
+
   return {
     data: {
       count: rows.length,
-      results: rows.slice((page - 1) * page_size, page * page_size),
+      results,
     },
   };
 }

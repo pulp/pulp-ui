@@ -8,7 +8,6 @@ import {
   FileRepositoryAPI,
   type FileRepositoryType,
 } from '../api/file-repository';
-import { GenericRepositoryVersionAPI } from '../api/generic-pulp';
 import { fileUrl } from './file-url';
 import { parsePulpIDFromURL } from './parse-pulp-id';
 import { repositoryDistro } from './repository-distro';
@@ -18,20 +17,6 @@ import { waitForTaskUrl } from './wait-for-task';
 export const FILE_VERSION_LABEL = 'file_version_of';
 
 const waitOptions = { waitMs: 500 };
-
-async function newestVersionWith(contentHref: string): Promise<string> {
-  const { data } = await GenericRepositoryVersionAPI.list({
-    content: contentHref,
-    page_size: 1,
-    sort: '-pulp_created',
-  });
-
-  if (!data.results.length) {
-    throw t`This file is not in any repository version.`;
-  }
-
-  return data.results[0].pulp_href;
-}
 
 async function publicationOf(versionHref: string): Promise<string> {
   const find = () =>
@@ -125,20 +110,16 @@ async function versionBaseUrl(
   return existing.base_url;
 }
 
-// URL of a file as it is in the given version, or else in the newest version
-// that has it
+// URL of a file as it is in the given version
 export async function fileVersionUrl({
-  contentHref,
   relativePath,
   versionHref,
 }: {
-  contentHref: string;
   relativePath: string;
-  versionHref?: string;
+  versionHref: string;
 }): Promise<string> {
-  const version = versionHref || (await newestVersionWith(contentHref));
-  const repositoryId = version.match(/([^/]+)\/versions\//)[1];
+  const repositoryId = versionHref.match(/([^/]+)\/versions\//)[1];
   const { data: repository } = await FileRepositoryAPI.get(repositoryId);
 
-  return fileUrl(await versionBaseUrl(repository, version), relativePath);
+  return fileUrl(await versionBaseUrl(repository, versionHref), relativePath);
 }
